@@ -808,6 +808,8 @@ footer p{max-width:340px;line-height:1.7}
   .cert-seal{width:100px;height:100px;right:-8px;top:-22px}
   .cert-seal .ic{width:32px;height:32px}
   .float-cta{display:flex}
+  .stop-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.075)}
+  .orbit .sat>button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,81,63,.94)}
 }
 @media(max-width:600px){
   :root{--pad:18px}
@@ -1863,7 +1865,7 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if(!hasGsap || reduce){ html.classList.remove('js'); }
   var g = window.gsap, ST = window.ScrollTrigger;
-  if(hasGsap) g.registerPlugin(ST);
+  if(hasGsap){ g.registerPlugin(ST); ST.config({ignoreMobileResize:true}); }
   var motion = hasGsap && !reduce;
 
   /* Reveals */
@@ -1956,8 +1958,15 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
         onRefresh:function(self){ build(); if(fly) fly.kill(); state.p = target = self.progress; heading = null; render(); }});
       render();
     } else { setProgress(1); plane.style.display = 'none'; }
-    var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ build(); if(hasGsap) ST.refresh(); else setProgress(1); }, 160); });
-    addEventListener('load', function(){ build(); if(hasGsap) ST.refresh(); });
+    // Phones fire "resize" every time the address bar hides or shows while scrolling. A refresh there throws the page to the top and back
+    // (visible as a jump or flicker), so only a change in WIDTH (rotation, real window resize) rebuilds the route.
+    var rt, lastW = innerWidth;
+    addEventListener('resize', function(){
+      if(innerWidth === lastW) return;
+      lastW = innerWidth; clearTimeout(rt); rt = setTimeout(function(){ build(); if(hasGsap) ST.refresh(); else setProgress(1); }, 160);
+    });
+    // ScrollTrigger refreshes by itself once the page has loaded (onRefresh above rebuilds the route); without it, draw the finished route
+    addEventListener('load', function(){ if(!hasGsap){ build(); setProgress(1); } });
   })();
 
   /* Language levels light up A1 -> A2 -> B1 */
@@ -2021,7 +2030,7 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   if(!orbit || !list) return;
   var sats = Array.prototype.slice.call(orbit.querySelectorAll('.sat')), svcs = Array.prototype.slice.call(list.querySelectorAll('.svc'));
   function size(){ var r = orbit.clientWidth/2 - (innerWidth <= 600 ? 31 : 39) - 2; orbit.style.setProperty('--rad', r + 'px'); }
-  size(); addEventListener('resize', size); addEventListener('load', size);
+  var ow = innerWidth; size(); addEventListener('resize', function(){ if(innerWidth !== ow){ ow = innerWidth; size(); } }); addEventListener('load', size);
   var cur = -1, timer = null, hold = 0;
   function set(i, manual){
     cur = i;
