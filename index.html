@@ -23,6 +23,8 @@
 })();
 /* Motion guard: reveal elements start hidden only when JS runs and the visitor allows motion. If GSAP fails to load, everything shows. */
 (function(){ try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js'); }catch(e){} })();
+/* The hero entrance plays once per session. After a reload or a return (pull-to-refresh on phones) the hero is shown at once. */
+(function(){ try{ if(sessionStorage.getItem('hc_hero')==='1') document.documentElement.classList.add('seen'); sessionStorage.setItem('hc_hero','1'); }catch(e){} })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HappyCare · เส้นทางพยาบาลไทยสู่การทำงานในออสเตรีย</title>
@@ -133,7 +135,7 @@ h2 .hl{color:var(--lime)}
   background:linear-gradient(90deg,var(--lime),var(--mint));transition:width .12s linear}
 header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(248,248,245,.92);border-bottom:1px solid var(--divider);
   backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:0 8px 30px rgba(6,81,63,.06);transition:background .35s,border-color .35s,box-shadow .35s}
+  box-shadow:0 8px 30px rgba(6,81,63,.06)}
 header.on-hero{background:linear-gradient(180deg,rgba(4,40,30,.6),rgba(4,40,30,0));border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .nav{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .logo{display:flex;align-items:center;flex-shrink:0}
@@ -148,7 +150,7 @@ header.on-hero .nav-links a{color:rgba(255,255,255,.9)}
 header.on-hero .nav-links a:hover,header.on-hero .nav-links a.active{background:rgba(255,255,255,.14);color:#fff}
 .nav-right{display:flex;align-items:center;gap:8px}
 .nav-cta{font-family:var(--head);font-weight:600;font-size:14px;background:var(--forest);color:var(--lime);padding:12px 20px;border-radius:50px;
-  transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap;box-shadow:0 8px 20px rgba(6,81,63,.2)}
+  transition:transform .25s var(--ease),box-shadow .25s;white-space:nowrap;box-shadow:0 8px 20px rgba(6,81,63,.2)}
 header.on-hero .nav-cta{background:var(--lime);color:var(--forest)}
 .nav-cta:hover{transform:translateY(-2px)}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border:none;background:none;cursor:pointer;padding:12px 10px;flex-shrink:0;border-radius:50%}
@@ -197,15 +199,16 @@ header.on-hero .nav-toggle span{background:#fff}
 .hero-scroll .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--lime);animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{transform:translateY(0);opacity:0}}
 /* hero beats: JS adds .b1..b5 to .hero */
-html.js .hero .beat{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .hero .beat{opacity:0;transform:translateY(22px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 html.js .hero.b1 .beat-1,html.js .hero.b2 .beat-2,html.js .hero.b3 .beat-3,html.js .hero.b4 .beat-4,html.js .hero.b5 .beat-5{opacity:1;transform:none}
-html.js .hero h1 .l{display:block;opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .hero h1 .l{display:block;opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 html.js .hero.b2 h1 .l{opacity:1;transform:none}
 .hero-bg.vid img{animation-play-state:paused!important}
 .hero-bg video{transform:translateZ(0)}
 .hero-inner{transform:translateZ(0)}
 html.js .hero.b2 h1 .l:nth-child(2){transition-delay:.18s}
-html.js .hero .chip{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+html.js .hero .chip{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+html.seen .hero .beat,html.seen .hero h1 .l,html.seen .hero .chip{opacity:1!important;transform:none!important;transition:none!important}
 html.js .hero.b3 .chip{opacity:1;transform:none}
 html.js .hero.b3 .chip:nth-child(2){transition-delay:.12s}
 html.js .hero.b3 .chip:nth-child(3){transition-delay:.24s}
@@ -1993,18 +1996,19 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   var hero = document.querySelector('.hero'), header = document.getElementById('siteHeader');
   if(!hero) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var beats = ['b1','b2','b3','b4','b5'], times = [120, 420, 980, 1420, 1700];
+  var beats = ['b1','b2','b3','b4','b5'], times = [80, 240, 500, 700, 860];
   function all(){ beats.forEach(function(b){ hero.classList.add(b); }); }
-  if(reduce || !document.documentElement.classList.contains('js')){ all(); }
+  if(reduce || !document.documentElement.classList.contains('js') || document.documentElement.classList.contains('seen')){ all(); }
   else {
     beats.forEach(function(b, i){ setTimeout(function(){ hero.classList.add(b); }, times[i]); });
     addEventListener('scroll', function once(){ if(scrollY > 40){ all(); removeEventListener('scroll', once); } }, {passive:true});
   }
   // header switches from glass-on-photo to light glass once the hero has scrolled away
-  var ticking = false;
+  var ticking = false, atTop = scrollY <= 56;
   function onScroll(){
     var y = scrollY, hb = hero.offsetTop + hero.offsetHeight - 90;
-    if(header){ header.classList.toggle('on-hero', y <= 24 && !document.body.classList.contains('nav-open')); header.classList.toggle('scrolled', y > 16); }
+    if(atTop && y > 56) atTop = false; else if(!atTop && y < 6) atTop = true;   // two thresholds, so small finger movements near the top do not flip the header back and forth
+    if(header){ header.classList.toggle('on-hero', atTop && !document.body.classList.contains('nav-open')); header.classList.toggle('scrolled', !atTop); }
     ticking = false;
   }
   addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
