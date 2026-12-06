@@ -2006,10 +2006,8 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
   addEventListener('resize', onScroll); onScroll();
   // muted loop from the commercial fades in over the still once the page has loaded (skipped on data saver / slow links)
-  // Phones keep the still photo with its slow zoom. The loop is a wide montage; cropped to a narrow phone strip its cuts
-  // and brightness jumps behind the headline read as flicker.
   var v = document.getElementById('heroLoop');
-  if(v && !reduce && !matchMedia('(max-width:860px)').matches){
+  if(v && !reduce){
     var c = navigator.connection || {};
     if(c.saveData || /2g/.test(c.effectiveType || '')) return;
     addEventListener('load', function(){
