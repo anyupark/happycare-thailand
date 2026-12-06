@@ -711,6 +711,9 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .wk-legend i{width:12px;height:12px;border-radius:4px;flex-shrink:0}
 .st-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.66);line-height:1.65;font-weight:300}
 .st-plan{margin-top:22px}
+.st-pace{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(201,229,78,.1);border:1px solid rgba(201,229,78,.32);font-size:14px;color:rgba(255,255,255,.86);line-height:1.65;font-weight:300}
+.st-pace .ic{width:20px;height:20px;color:var(--lime);flex-shrink:0;margin-top:3px}
+.st-pace b{color:#fff;font-weight:600}
 .pl-groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .pl-level{border-radius:13px;padding:9px 15px;font-family:var(--head);font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;
   background:rgba(201,229,78,.13);border:1px solid rgba(201,229,78,.4);color:var(--lime)}
@@ -878,6 +881,8 @@ footer p{max-width:340px;line-height:1.7}
   .pl-step{padding:14px 13px 13px}
   .pl-chip{font-size:12px;border-radius:14px;padding:5px 11px}
   .pl-chip:not(.exam) .ic{display:none}
+  .chip{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,54,42,.46)}
+  .hero .btn-ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,54,42,.38)}
   .stop-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.075)}
   .orbit .sat>button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,81,63,.94)}
 }
@@ -1338,7 +1343,7 @@ footer p{max-width:340px;line-height:1.7}
 <section class="study panel-dark dots on-dark curve-top" id="study">
   <div class="wrap">
     <div class="sec-head">
-      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-clock"/></svg><span class="th">เวลาที่ต้องใช้</span><span class="en">The time it takes</span></span>
+      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-clock"/></svg><span class="th">เวลาที่ต้องใช้ · A1 และ A2</span><span class="en">The time it takes · A1 and A2</span></span>
       <h2 class="rv"><span class="th">สัปดาห์ละประมาณ <span class="hl">15 ชั่วโมง</span> เฉลี่ยวันละ 2 ชั่วโมง</span><span class="en">About <span class="hl">15 hours</span> a week, around 2 hours a day</span></h2>
       <p class="rv"><span class="th">การเรียนภาษาเยอรมันต้องใช้เวลาจริง และคุณเรียนควบคู่ไปกับงานประจำ เราจึงบอกตัวเลขให้ชัดเจนตั้งแต่วันแรก ส่วนบทเรียน ครู และสื่อการเรียนทั้งหมด เราเตรียมให้ และคุณไม่ต้องจ่ายค่าเรียน</span><span class="en">Learning German takes real time, and you do it alongside your job. So we give you clear numbers from day one. The lessons, the teachers and all materials come from us, and you do not pay tuition.</span></p>
     </div>
@@ -1380,7 +1385,8 @@ footer p{max-width:340px;line-height:1.7}
         <div><div class="pl-level">A1<small><span class="th">ประมาณ 11 สัปดาห์</span><span class="en">about 11 weeks</span></small></div><div class="pl-steps"><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>1–6</p><p class="pl-what"><span class="th">A1 ช่วงแรก</span><span class="en">A1, first half</span></p><span class="pl-chip"><svg class="ic"><use href="#i-check"/></svg><span class="th">วัดผลกลางระดับ</span><span class="en">Progress check</span></span></div><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>7–11</p><p class="pl-what"><span class="th">A1 ช่วงหลัง</span><span class="en">A1, second half</span></p><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A1</span><span class="en">A1 exam</span></span></div></div></div>
         <div><div class="pl-level">A2<small><span class="th">ประมาณ 11 สัปดาห์</span><span class="en">about 11 weeks</span></small></div><div class="pl-steps"><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>12–17</p><p class="pl-what"><span class="th">A2 ช่วงแรก</span><span class="en">A2, first half</span></p><span class="pl-chip"><svg class="ic"><use href="#i-check"/></svg><span class="th">วัดผลกลางระดับ</span><span class="en">Progress check</span></span></div><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>18–22</p><p class="pl-what"><span class="th">A2 ช่วงหลัง</span><span class="en">A2, second half</span></p><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A2</span><span class="en">A2 exam</span></span></div></div></div>
       </div>
-      <p class="st-note"><span class="th">สอบ A1 และ A2 กับเราเอง หากไม่ผ่านสามารถสอบใหม่ได้ เมื่อผ่าน A2 คุณจะได้รับทุนสนับสนุน และเรียนต่อ B1 และ B2 ซึ่งเราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">We hold the A1 and A2 exams ourselves, and you can retake them. After passing A2 you receive the support allowance and continue with B1 and B2; we will announce that format later.</span></p>
+      <div class="st-pace"><svg class="ic"><use href="#i-info"/></svg><p><span class="th"><b>นี่คือจังหวะที่เราแนะนำ</b> ระยะเวลาจริงขึ้นอยู่กับคุณ หากคุณมีเวลาเรียนมากกว่านี้ คุณจบได้เร็วกว่า หากสัปดาห์ไหนเรียนได้น้อยกว่า ก็ใช้เวลานานขึ้นได้ คุณเลื่อนระดับเมื่อสอบผ่าน ไม่ใช่ตามปฏิทิน</span><span class="en"><b>This is our recommended pace.</b> How long it really takes depends on you. With more study time you can finish sooner. In weeks when you manage less, it simply takes longer. You move on when you pass the exam, not by the calendar.</span></p></div>
+      <p class="st-note"><span class="th">แผนนี้ครอบคลุมระดับ A1 และ A2 สอบ A1 และ A2 กับเราเอง หากไม่ผ่านสามารถสอบใหม่ได้ เมื่อผ่าน A2 คุณจะได้รับทุนสนับสนุน และเรียนต่อ B1 และ B2 ซึ่งเราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">This plan covers A1 and A2. We hold the A1 and A2 exams ourselves, and you can retake them. After passing A2 you receive the support allowance and continue with B1 and B2; we will announce that format later.</span></p>
     </div>
 
     <div class="st-teach">
@@ -2000,8 +2006,10 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
   addEventListener('resize', onScroll); onScroll();
   // muted loop from the commercial fades in over the still once the page has loaded (skipped on data saver / slow links)
+  // Phones keep the still photo with its slow zoom. The loop is a wide montage; cropped to a narrow phone strip its cuts
+  // and brightness jumps behind the headline read as flicker.
   var v = document.getElementById('heroLoop');
-  if(v && !reduce){
+  if(v && !reduce && !matchMedia('(max-width:860px)').matches){
     var c = navigator.connection || {};
     if(c.saveData || /2g/.test(c.effectiveType || '')) return;
     addEventListener('load', function(){
