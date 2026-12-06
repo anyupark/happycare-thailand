@@ -26,9 +26,9 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HappyCare · เส้นทางพยาบาลไทยสู่การทำงานในออสเตรีย</title>
-<meta name="description" content="โครงการพยาบาลไทยสู่ประเทศออสเตรีย โดย Happycare Recruitment GmbH องค์กรจัดหางานที่จดทะเบียนถูกต้องในออสเตรีย เรียนภาษาเยอรมันออนไลน์ ดูแลวีซ่า ที่พัก และการย้ายครบวงจร โดยคุณไม่ต้องจ่ายค่าดำเนินการ">
+<meta name="description" content="โครงการพยาบาลไทยสู่ประเทศออสเตรีย โดย Happycare Recruitment GmbH องค์กรจัดหางานจากประเทศออสเตรีย เรียนภาษาเยอรมันออนไลน์ ดูแลวีซ่า ที่พัก และการย้ายครบวงจร โดยคุณไม่ต้องจ่ายค่าดำเนินการ">
 <meta property="og:title" content="HappyCare · เส้นทางพยาบาลไทยสู่การทำงานในออสเตรีย">
-<meta property="og:description" content="องค์กรจัดหางานสัญชาติออสเตรีย จดทะเบียนถูกต้อง · ดูแลคุณตั้งแต่วันแรกจนถึงการทำงาน · คุณไม่ต้องจ่ายค่าดำเนินการ">
+<meta property="og:description" content="องค์กรจัดหางานสัญชาติออสเตรีย · ดูแลคุณตั้งแต่วันแรกจนถึงการทำงาน · คุณไม่ต้องจ่ายค่าดำเนินการ">
 <meta property="og:image" content="assets/real-og.jpg">
 <meta name="theme-color" content="#06513F">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -673,6 +673,76 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;left:50%;top:40%;width:10px;height:14px;border-radius:3px;background:var(--lime);opacity:0}
 
+/* ================= STUDY TIME (how many hours, example week with shifts, 22 weeks to A2, teachers) ================= */
+.study .sec-head{max-width:820px}
+.st-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.study h2 .hl{white-space:nowrap}
+.st-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:28px}
+.st-card h3{font-size:clamp(19px,2.2vw,23px);font-weight:700;line-height:1.35}
+.st-sub{font-size:14.5px;color:rgba(255,255,255,.76);margin-top:6px;line-height:1.6;font-weight:300}
+.st-stack{display:flex;height:44px;border-radius:13px;overflow:hidden;margin:22px 0 0;gap:3px}
+.st-stack span{display:block;border-radius:4px}
+.st-stack .self{flex:720;background:var(--mint)}.st-stack .live{flex:135;background:var(--lime)}.st-stack .test{flex:45;background:#fff}
+.st-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.st-part{display:grid;grid-template-columns:14px 1fr;column-gap:13px}
+.st-part i{width:14px;height:14px;border-radius:5px;margin-top:10px}
+.st-part b{font-family:var(--head);font-weight:800;font-size:27px;line-height:1.25;color:#fff;display:block}
+.st-part b em{font-style:normal;font-weight:500;font-size:15px;color:rgba(255,255,255,.9);margin-left:9px}
+.st-part p{grid-column:2;font-size:13.5px;color:rgba(255,255,255,.72);line-height:1.55;font-weight:300}
+.st-total{margin-top:22px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.24);font-size:14px;color:rgba(255,255,255,.8);line-height:1.7}
+.st-total b{color:var(--lime);font-family:var(--head);font-size:21px;font-weight:800;white-space:nowrap}
+.i-self{background:var(--mint)}.i-live{background:var(--lime)}.i-test{background:#fff}.i-shift{background:rgba(255,255,255,.2)}.i-opt{border:1.5px dashed var(--lime)}
+.wk{margin-top:18px}
+.wk-axis{position:relative;height:17px;margin-left:46px;font-size:10.5px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.wk-axis span{position:absolute;top:0;transform:translateX(-50%)}
+.wk-axis span:first-child{transform:none}.wk-axis span:last-child{transform:translateX(-100%)}
+.wk-row{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:7px 0}
+.wk-day{font-family:var(--head);font-weight:700;font-size:14px;line-height:32px;color:#fff}
+.wk-track{position:relative;height:32px;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.22);
+  background-image:linear-gradient(90deg,transparent calc(100% - 1px),rgba(255,255,255,.1) calc(100% - 1px));background-size:33.3334% 100%}
+.wk-b{position:absolute;top:0;bottom:0;left:calc(var(--s) / 1080 * 100%);width:calc(var(--d) / 1080 * 100%);border-radius:5px;display:grid;place-items:center;
+  font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden}
+.wk-b.shift{background:rgba(255,255,255,.15);color:rgba(255,255,255,.82)}
+.wk-b.self{background:var(--mint)}.wk-b.live{background:var(--lime)}.wk-b.test{background:#fff}.wk-b.opt{border:1.5px dashed var(--lime)}
+.wk-cap{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.45;font-weight:300}
+.wk-cap b{color:#fff;font-weight:600;white-space:nowrap}
+.wk-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2);font-size:12.5px;color:rgba(255,255,255,.82)}
+.wk-legend span{display:inline-flex;align-items:center;gap:7px}
+.wk-legend i{width:12px;height:12px;border-radius:4px;flex-shrink:0}
+.st-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.66);line-height:1.65;font-weight:300}
+.st-plan{margin-top:22px}
+.pl-groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pl-level{border-radius:13px;padding:9px 15px;font-family:var(--head);font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:rgba(201,229,78,.13);border:1px solid rgba(201,229,78,.4);color:var(--lime)}
+.pl-level small{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.82)}
+.pl-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pl-step{background:rgba(0,0,0,.2);border-radius:16px;padding:15px 15px 14px}
+.pl-wk{font-family:var(--head);font-weight:800;font-size:23px;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.pl-wk small{display:block;font-size:11.5px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.55);margin-bottom:2px}
+.pl-what{font-size:13.5px;color:rgba(255,255,255,.78);margin-top:5px;line-height:1.45;font-weight:300}
+.pl-chip{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;font-weight:600;border-radius:30px;padding:5px 12px 5px 8px;border:1px solid rgba(255,255,255,.36);color:#fff;line-height:1.3}
+.pl-chip .ic{width:13px;height:13px;stroke-width:2.8}
+.pl-chip.exam{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+.st-teach{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;margin-top:22px;align-items:stretch}
+.tch-photo{border-radius:18px;overflow:hidden;aspect-ratio:16/9;margin-bottom:22px;background:var(--night)}
+.tch-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tch .pill{margin-bottom:12px}
+.tch h3{font-size:clamp(23px,2.8vw,30px);font-weight:800}
+.tch h3 .hl{color:var(--lime)}
+.tch>p{font-size:15.5px;color:rgba(255,255,255,.86);margin-top:10px;line-height:1.7;font-weight:300}
+.st-list{display:grid;gap:10px;margin-top:16px}
+.st-li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,.9);line-height:1.55}
+.st-li .ck{width:24px;height:24px;border-radius:50%;background:rgba(201,229,78,.16);color:var(--lime);display:grid;place-items:center;flex-shrink:0}
+.st-li .ck .ic{width:13px;height:13px;stroke-width:2.8}
+.st-two{display:grid;gap:22px;align-content:start}
+.st-zero{display:flex;align-items:center;gap:15px;margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(201,229,78,.12);border:1px solid rgba(201,229,78,.36)}
+.st-zero .big{font-family:var(--head);font-weight:800;font-size:36px;color:var(--lime);line-height:1;white-space:nowrap}
+.st-zero .lbl{font-size:13px;color:rgba(255,255,255,.76);line-height:1.5;font-weight:300}
+.st-zero .lbl b{display:block;font-size:15px;color:#fff;font-weight:600}
+.st-zero a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.st-cta{text-align:center;margin-top:36px}
+.school-note a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
 /* ================= FOOTER ================= */
 footer{background:var(--night-2);color:rgba(255,255,255,.76);padding:64px 0 32px;font-size:14.5px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -797,6 +867,17 @@ footer p{max-width:340px;line-height:1.7}
   .cert{transform:rotate(-1deg);padding:26px 22px 24px}
   .cert-seal{width:100px;height:100px;right:-8px;top:-22px}
   .cert-seal .ic{width:32px;height:32px}
+  .st-grid,.st-teach{grid-template-columns:1fr;gap:16px}
+  .st-card{padding:22px 18px;border-radius:22px}
+  .st-plan,.st-teach{margin-top:16px}
+  .st-two{gap:16px}
+  .st-parts{grid-template-columns:1fr;gap:16px}
+  .pl-groups{grid-template-columns:1fr;gap:16px}
+  .wk-axis{margin-left:42px}.wk-row{grid-template-columns:30px 1fr}
+  .wk-b{font-size:10.5px}
+  .pl-step{padding:14px 13px 13px}
+  .pl-chip{font-size:12px;border-radius:14px;padding:5px 11px}
+  .pl-chip:not(.exam) .ic{display:none}
   .stop-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.075)}
   .orbit .sat>button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,81,63,.94)}
 }
@@ -978,6 +1059,7 @@ footer p{max-width:340px;line-height:1.7}
       <a href="#process"><span class="th">เส้นทาง</span><span class="en">Journey</span></a>
       <a href="#opportunity"><span class="th">สิ่งที่คุณได้รับ</span><span class="en">What you get</span></a>
       <a href="#school"><span class="th">โรงเรียนภาษา</span><span class="en">Language school</span></a>
+      <a href="#study"><span class="th">เวลาเรียน</span><span class="en">Study time</span></a>
       <a href="#about"><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
       <a href="#faq"><span class="th">คำถาม</span><span class="en">FAQ</span></a>
     </nav>
@@ -990,6 +1072,7 @@ footer p{max-width:340px;line-height:1.7}
     <a href="#process" class="mn"><span class="mi"><svg class="ic"><use href="#i-plane"/></svg></span><span class="th">เส้นทาง 4 ก้าว</span><span class="en">The 4-step journey</span></a>
     <a href="#opportunity" class="mn"><span class="mi"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="th">สิ่งที่คุณจะได้รับ</span><span class="en">What you get</span></a>
     <a href="#school" class="mn"><span class="mi"><svg class="ic"><use href="#i-cap"/></svg></span><span class="th">โรงเรียนภาษาเยอรมัน</span><span class="en">German language school</span></a>
+    <a href="#study" class="mn"><span class="mi"><svg class="ic"><use href="#i-clock"/></svg></span><span class="th">เวลาเรียนต่อสัปดาห์</span><span class="en">Weekly study time</span></a>
     <a href="#about" class="mn"><span class="mi"><svg class="ic"><use href="#i-users"/></svg></span><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
     <a href="#quiz" class="mn"><span class="mi"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
     <a href="#trust" class="mn"><span class="mi"><svg class="ic"><use href="#i-shield"/></svg></span><span class="th">ข้อมูลบริษัท</span><span class="en">Company details</span></a>
@@ -1014,7 +1097,7 @@ footer p{max-width:340px;line-height:1.7}
   <div class="hero-inner wrap">
     <div class="hero-grid">
       <div>
-        <span class="pill on-dark beat beat-1"><span class="dot pulse"></span><span class="th">องค์กรจัดหางานสัญชาติออสเตรีย · จดทะเบียนถูกต้อง</span><span class="en">Austrian recruitment company · properly registered</span></span>
+        <span class="pill on-dark beat beat-1"><span class="dot pulse"></span><span class="th">องค์กรจัดหางานสัญชาติออสเตรีย</span><span class="en">Austrian recruitment company</span></span>
         <h1>
           <span class="l"><span class="th">พยาบาลไทยรุ่นแรก</span><span class="en">The first Thai nurses</span></span>
           <span class="l hl"><span class="th">สู่อาชีพพยาบาลในออสเตรีย</span><span class="en">to a nursing career in Austria</span></span>
@@ -1245,18 +1328,106 @@ footer p{max-width:340px;line-height:1.7}
       </div>
       <div class="school-note rv">
         <svg class="ic"><use href="#i-info"/></svg>
-        <span class="th">ควรวางแผนเวลาเรียน <b>ประมาณ 15 ชั่วโมงต่อสัปดาห์</b>: เรียนด้วยตนเอง 12 ชั่วโมง คลาสสด 45 นาที 3 ครั้ง และแบบทดสอบประจำสัปดาห์ 45 นาที ครูเห็นความก้าวหน้าของคุณและคอยติดตามช่วยเหลือ มีการวัดผลกลางระดับ และคุณจะเลื่อนระดับเมื่อสอบปลายระดับผ่าน ส่วน B1 และ B2 เราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">Plan for <b>about 15 hours a week</b>: 12 hours of independent study, three 45-minute live sessions and a 45-minute weekly test. The teacher can see your progress and follows up if you need help. There is a progress check halfway through each level, and you move on once you pass the end-of-level exam. For B1 and B2 we will announce the format later.</span>
+        <span class="th">ควรวางแผนเวลาเรียน <b>ประมาณ 15 ชั่วโมงต่อสัปดาห์</b> <a href="#study">ดูตัวอย่างหนึ่งสัปดาห์และแผน 22 สัปดาห์</a> ส่วน B1 และ B2 เราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">Plan for <b>about 15 hours a week</b>. <a href="#study">See an example week and the 22-week plan</a>. For B1 and B2 we will announce the format later.</span>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ============ STUDY TIME ============ -->
+<section class="study panel-dark dots on-dark curve-top" id="study">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-clock"/></svg><span class="th">เวลาที่ต้องใช้</span><span class="en">The time it takes</span></span>
+      <h2 class="rv"><span class="th">สัปดาห์ละประมาณ <span class="hl">15 ชั่วโมง</span> เฉลี่ยวันละ 2 ชั่วโมง</span><span class="en">About <span class="hl">15 hours</span> a week, around 2 hours a day</span></h2>
+      <p class="rv"><span class="th">การเรียนภาษาเยอรมันต้องใช้เวลาจริง และคุณเรียนควบคู่ไปกับงานประจำ เราจึงบอกตัวเลขให้ชัดเจนตั้งแต่วันแรก ส่วนบทเรียน ครู และสื่อการเรียนทั้งหมด เราเตรียมให้ และคุณไม่ต้องจ่ายค่าเรียน</span><span class="en">Learning German takes real time, and you do it alongside your job. So we give you clear numbers from day one. The lessons, the teachers and all materials come from us, and you do not pay tuition.</span></p>
+    </div>
+
+    <div class="st-grid">
+      <div class="st-card rv">
+        <h3><span class="th">หนึ่งสัปดาห์ประกอบด้วยอะไรบ้าง</span><span class="en">What one week is made of</span></h3>
+        <div class="st-stack" id="studyStack" aria-hidden="true"><span class="self"></span><span class="live"></span><span class="test"></span></div>
+        <div class="st-parts">
+          <div class="st-part"><i class="i-self"></i><b><span class="th">12 ชม.</span><span class="en">12 h</span><em><span class="th">เรียนด้วยตนเอง</span><span class="en">Self-study</span></em></b><p><span class="th">วิดีโอ ไฟล์เสียง และแบบฝึกหัด: คำศัพท์ ไวยากรณ์ <span class="nw">การฟัง</span></span><span class="en">Videos, recordings and exercises: vocabulary, grammar, listening</span></p></div>
+          <div class="st-part"><i class="i-live"></i><b><span class="th">2 ชม. 15 นาที</span><span class="en">2 h 15 min</span><em><span class="th">คลาสสดกับครู</span><span class="en">Live with your teacher</span></em></b><p><span class="th">3 ครั้ง ครั้งละ 45 นาที: สนทนา บทบาทสมมติ และ<span class="nw">ครูแก้ไขให้ทันที</span></span><span class="en">3 sessions of 45 minutes: conversation, role-play and direct correction</span></p></div>
+          <div class="st-part"><i class="i-test"></i><b><span class="th">45 นาที</span><span class="en">45 min</span><em><span class="th">แบบทดสอบประจำสัปดาห์</span><span class="en">Weekly test</span></em></b><p><span class="th">ดูว่าเนื้อหาของสัปดาห์นั้นเข้าใจแล้วหรือยัง</span><span class="en">Shows whether the week's material has settled</span></p></div>
+        </div>
+        <p class="st-total"><span class="th">12 ชม. + 2 ชม. 15 นาที + 45 นาที =</span><span class="en">12 h + 2 h 15 min + 45 min =</span> <b><span class="th">15 ชม. ต่อสัปดาห์</span><span class="en">15 h a week</span></b></p>
+      </div>
+
+      <div class="st-card rv">
+        <h3><span class="th">ตัวอย่างหนึ่งสัปดาห์ของพยาบาลที่ทำงานเป็นเวร</span><span class="en">An example week for a nurse working shifts</span></h3>
+        <p class="st-sub"><span class="th">ทำงาน 5 เวร เรียน 15 ชั่วโมง คุณจัดเวลาเองตามตารางเวรของคุณ</span><span class="en">Five shifts, 15 hours of study. You plan it around your own roster.</span></p>
+        <div class="wk" id="studyWeek">
+          <div class="wk-axis" aria-hidden="true"><span style="left:0">06:00</span><span style="left:33.33%">12:00</span><span style="left:66.67%">18:00</span><span style="left:100%">24:00</span></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">จ.</span><span class="en">Mon</span></div><div><div class="wk-track"><span class="wk-b shift" style="--s:120;--d:480"><span class="th">เวรเช้า</span><span class="en">Morning shift</span></span><span class="wk-b self" style="--s:750;--d:90"></span><span class="wk-b live" style="--s:840;--d:45"></span></div><div class="wk-cap"><span><span class="th">เรียนเอง 18:30 · คลาสสด 20:00</span><span class="en">Self-study 18:30 · live session 20:00</span></span><b><span class="th">2 ชม. 15 นาที</span><span class="en">2 h 15 min</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">อ.</span><span class="en">Tue</span></div><div><div class="wk-track"><span class="wk-b shift" style="--s:120;--d:480"><span class="th">เวรเช้า</span><span class="en">Morning shift</span></span><span class="wk-b self" style="--s:750;--d:120"></span></div><div class="wk-cap"><span><span class="th">เรียนเอง 18:30–20:30</span><span class="en">Self-study 18:30–20:30</span></span><b><span class="th">2 ชม.</span><span class="en">2 h</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">พ.</span><span class="en">Wed</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:180;--d:90"></span><span class="wk-b live" style="--s:270;--d:45"></span><span class="wk-b shift" style="--s:600;--d:480"><span class="th">เวรบ่าย</span><span class="en">Afternoon shift</span></span></div><div class="wk-cap"><span><span class="th">เรียนเอง 09:00 · คลาสสด 10:30</span><span class="en">Self-study 09:00 · live session 10:30</span></span><b><span class="th">2 ชม. 15 นาที</span><span class="en">2 h 15 min</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">พฤ.</span><span class="en">Thu</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:180;--d:120"></span><span class="wk-b shift" style="--s:600;--d:480"><span class="th">เวรบ่าย</span><span class="en">Afternoon shift</span></span></div><div class="wk-cap"><span><span class="th">เรียนเอง 09:00–11:00</span><span class="en">Self-study 09:00–11:00</span></span><b><span class="th">2 ชม.</span><span class="en">2 h</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">ศ.</span><span class="en">Fri</span></div><div><div class="wk-track"><span class="wk-b shift" style="--s:120;--d:480"><span class="th">เวรเช้า</span><span class="en">Morning shift</span></span><span class="wk-b self" style="--s:750;--d:90"></span><span class="wk-b live" style="--s:840;--d:45"></span></div><div class="wk-cap"><span><span class="th">เรียนเอง 18:30 · คลาสสด 20:00</span><span class="en">Self-study 18:30 · live session 20:00</span></span><b><span class="th">2 ชม. 15 นาที</span><span class="en">2 h 15 min</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">ส.</span><span class="en">Sat</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:180;--d:90"></span><span class="wk-b self" style="--s:480;--d:90"></span></div><div class="wk-cap"><span><span class="th">วันหยุด · เรียนเอง 09:00 และ 14:00</span><span class="en">Day off · self-study 09:00 and 14:00</span></span><b><span class="th">3 ชม.</span><span class="en">3 h</span></b></div></div></div>
+          <div class="wk-row"><div class="wk-day"><span class="th">อา.</span><span class="en">Sun</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:240;--d:30"></span><span class="wk-b test" style="--s:270;--d:45"></span><span class="wk-b opt" style="--s:660;--d:45"></span></div><div class="wk-cap"><span><span class="th">วันหยุด · เรียนเอง 10:00 · ทดสอบ 10:30</span><span class="en">Day off · self-study 10:00 · test 10:30</span></span><b><span class="th">1 ชม. 15 นาที</span><span class="en">1 h 15 min</span></b></div></div></div>
+        </div>
+        <div class="wk-legend"><span><i class="i-shift"></i><span class="th">เวรทำงาน</span><span class="en">Shift</span></span><span><i class="i-self"></i><span class="th">เรียนด้วยตนเอง</span><span class="en">Self-study</span></span><span><i class="i-live"></i><span class="th">คลาสสดกับครู</span><span class="en">Live session</span></span><span><i class="i-test"></i><span class="th">แบบทดสอบ</span><span class="en">Test</span></span><span><i class="i-opt"></i><span class="th">คลาสที่ 4 (เลือกได้)</span><span class="en">4th session (optional)</span></span></div>
+        <p class="st-note"><span class="th">ตัวอย่างนี้ใช้คลาสสด 3 ครั้ง คุณจองได้สัปดาห์ละ 3–4 ครั้ง คลาสที่ 4 เพิ่มเวลาอีก 45 นาที เวรของคุณอาจต่างจากนี้ <span class="nw">หลักการเหมือนกัน:</span> เรียนเนื้อหาด้วยตนเองก่อน แล้วนำมาใช้จริงในคลาส</span><span class="en">This example uses three live sessions. You can book three to four a week; a fourth adds 45 minutes. Your roster may look different, the principle stays the same: study the material on your own first, then use it in the session.</span></p>
+      </div>
+    </div>
+
+    <div class="st-card st-plan rv">
+      <h3><span class="th">ประมาณ 22 สัปดาห์ถึงระดับ A2</span><span class="en">About 22 weeks to A2</span></h3>
+      <p class="st-sub"><span class="th">เรียนออนไลน์คนเดียวมักใช้เวลานาน ที่นี่คุณมีครูประจำและโปรแกรมที่วางไว้เป็นรายสัปดาห์ จึงไปได้เร็วกว่ามาก เป้าหมายคือจบ A1 ในราว 11 สัปดาห์ และ A2 ในราว 22 สัปดาห์</span><span class="en">Learning online on your own usually takes a long time. Here you have dedicated teachers and a programme planned week by week, so you move much faster. The target: A1 after about 11 weeks and A2 after about 22 weeks.</span></p>
+      <div class="pl-groups">
+        <div><div class="pl-level">A1<small><span class="th">ประมาณ 11 สัปดาห์</span><span class="en">about 11 weeks</span></small></div><div class="pl-steps"><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>1–6</p><p class="pl-what"><span class="th">A1 ช่วงแรก</span><span class="en">A1, first half</span></p><span class="pl-chip"><svg class="ic"><use href="#i-check"/></svg><span class="th">วัดผลกลางระดับ</span><span class="en">Progress check</span></span></div><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>7–11</p><p class="pl-what"><span class="th">A1 ช่วงหลัง</span><span class="en">A1, second half</span></p><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A1</span><span class="en">A1 exam</span></span></div></div></div>
+        <div><div class="pl-level">A2<small><span class="th">ประมาณ 11 สัปดาห์</span><span class="en">about 11 weeks</span></small></div><div class="pl-steps"><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>12–17</p><p class="pl-what"><span class="th">A2 ช่วงแรก</span><span class="en">A2, first half</span></p><span class="pl-chip"><svg class="ic"><use href="#i-check"/></svg><span class="th">วัดผลกลางระดับ</span><span class="en">Progress check</span></span></div><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>18–22</p><p class="pl-what"><span class="th">A2 ช่วงหลัง</span><span class="en">A2, second half</span></p><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A2</span><span class="en">A2 exam</span></span></div></div></div>
+      </div>
+      <p class="st-note"><span class="th">สอบ A1 และ A2 กับเราเอง หากไม่ผ่านสามารถสอบใหม่ได้ เมื่อผ่าน A2 คุณจะได้รับทุนสนับสนุน และเรียนต่อ B1 และ B2 ซึ่งเราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">We hold the A1 and A2 exams ourselves, and you can retake them. After passing A2 you receive the support allowance and continue with B1 and B2; we will announce that format later.</span></p>
+    </div>
+
+    <div class="st-teach">
+      <div class="st-card tch rv">
+        <div class="tch-photo"><picture><source type="image/webp" srcset="assets/classroom-2.webp"><img loading="lazy" decoding="async" src="assets/classroom-2.jpg" alt="ห้องเรียนภาษาเยอรมันของ HappyCare ที่กรุงเทพฯ"></picture></div>
+        <span class="pill"><span class="th">ครูของคุณ</span><span class="en">Your teachers</span></span>
+        <h3><span class="th">ครูจริง <span class="hl">ไม่ใช่ติวเตอร์</span></span><span class="en">Real teachers, <span class="hl">not tutors</span></span></h3>
+        <p><span class="th">ครูของเราทุกคนเป็นครูสอนภาษาเยอรมันโดยอาชีพ และจบปริญญาด้านการสอนจากประเทศเยอรมนี</span><span class="en">All of our teachers are German teachers by profession and hold teaching degrees from Germany.</span></p>
+        <div class="st-list">
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">เรียนกับคุณสัปดาห์ละ 3–4 ครั้ง ในกลุ่มเล็ก 1–5 คน</span><span class="en">With you three to four times a week, in small groups of one to five</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">ฟังคุณพูด แก้ไข และให้คำแนะนำเฉพาะตัว</span><span class="en">Listen to you speak, correct you and give specific feedback</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">เห็นความก้าวหน้าของคุณ และติดตามเมื่อคุณต้องการความช่วยเหลือ</span><span class="en">See your progress and follow up when you need help</span></span></div>
+        </div>
+      </div>
+      <div class="st-two">
+        <div class="st-card rv">
+          <h3><span class="th">สิ่งที่เราเตรียมให้</span><span class="en">What we provide</span></h3>
+          <div class="st-list">
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">บทเรียนวิดีโอ ไฟล์เสียง และแบบฝึกหัดออนไลน์</span><span class="en">Video lessons, recordings and online exercises</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">คลาสสดกับครู สัปดาห์ละ 3–4 ครั้ง</span><span class="en">Live sessions with a teacher, three to four times a week</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">แบบทดสอบประจำสัปดาห์ พร้อมคำแนะนำจากครู</span><span class="en">A weekly test with feedback from your teacher</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">การสอบ A1 และ A2 ซึ่งสอบใหม่ได้</span><span class="en">The A1 and A2 exams, which you can retake</span></span></div>
+          </div>
+          <div class="st-zero"><span class="big">฿0</span><span class="lbl"><b><span class="th">ค่าเรียนที่คุณจ่าย</span><span class="en">Tuition you pay</span></b><span class="th">เราออกค่าเรียนให้ตาม<a href="#honest">เงื่อนไขสัญญา</a></span><span class="en">We cover the tuition under the <a href="#honest">contract terms</a></span></span></div>
+        </div>
+        <div class="st-card rv">
+          <h3><span class="th">สิ่งที่ต้องมาจากคุณ</span><span class="en">What it takes from you</span></h3>
+          <div class="st-list">
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">เวลา วันละประมาณ 2 ชั่วโมง</span><span class="en">Time: about 2 hours a day</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">เรียนเนื้อหาด้วยตนเองก่อนเข้าคลาสทุกครั้ง</span><span class="en">Study the material on your own before every session</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">จองคลาสสดให้เข้ากับเวรของคุณ</span><span class="en">Book your live sessions around your shifts</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">ทำแบบทดสอบทุกสัปดาห์</span><span class="en">Take the test every week</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="st-cta rv"><a href="#apply-section" class="btn btn-lime"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span><svg class="ic"><use href="#i-arrow-r"/></svg></a></div>
+  </div>
+</section>
+
 
 <!-- ============ WHO WE ARE + TEAM ============ -->
 <section class="about panel-night dots on-dark curve-top" id="about">
   <div class="wrap">
     <div class="about-grid">
       <div class="about-media rv-l" id="maxVideo">
-        <video src="assets/max-nurse-th.mp4" poster="assets/max-nurse-poster.jpg" data-src-sq="assets/max-nurse-th-sq.mp4" data-poster-sq="assets/max-nurse-poster-sq.jpg" preload="none" playsinline></video>
+        <video src="assets/max-nurse-th.mp4" poster="assets/max-nurse-poster.jpg?v=2" data-src-sq="assets/max-nurse-th-sq.mp4" data-poster-sq="assets/max-nurse-poster-sq.jpg?v=2" preload="none" playsinline></video>
         <button class="vt-play" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
         <div class="cap"><b>Maximilian Wieser</b><span class="th">ผู้ก่อตั้ง · พูดกับคุณโดยตรง (ซับไทย)</span><span class="en">The founder · speaking to you directly (Thai subtitles)</span></div>
       </div>
@@ -1286,7 +1457,7 @@ footer p{max-width:340px;line-height:1.7}
       <div class="team-grid three rv-stagger">
         <div class="member"><div class="photo"><picture><source type="image/webp" srcset="assets/team-michaela.webp"><img loading="lazy" decoding="async" src="assets/team-michaela.jpg" alt="Michaela"></picture><span class="flag">🇹🇭</span></div><h3>Michaela</h3><p><span class="th">ดูแลผู้สมัคร · ตอบกลับและนัดหมายสัมภาษณ์</span><span class="en">Applicant care · replies and interview scheduling</span></p></div>
         <div class="member"><div class="photo"><picture><source type="image/webp" srcset="assets/team-belle.webp"><img loading="lazy" decoding="async" src="assets/team-belle.jpg" alt="Belle"></picture><span class="flag">🇹🇭</span></div><h3>Belle</h3><p><span class="th">ดูแลผู้สมัคร · ตอบกลับและนัดหมายสัมภาษณ์</span><span class="en">Applicant care · replies and interview scheduling</span></p></div>
-        <div class="member teachers"><div class="photo"><div class="tc"><div class="tc-ic"><svg class="ic"><use href="#i-cap"/></svg></div><div class="tc-num">×3</div></div></div><h3><span class="th">ครูสอนภาษาเยอรมัน</span><span class="en">German teachers</span></h3><p><span class="th">ทีมผู้สอนมืออาชีพ 3 ท่าน</span><span class="en">A team of 3 professional teachers</span></p></div>
+        <div class="member teachers"><div class="photo"><div class="tc"><div class="tc-ic"><svg class="ic"><use href="#i-cap"/></svg></div><div class="tc-num">×3</div></div></div><h3><span class="th">ครูสอนภาษาเยอรมัน</span><span class="en">German teachers</span></h3><p><span class="th">ครูวิชาชีพ 3 ท่าน จบปริญญาด้านการสอนจากเยอรมนี</span><span class="en">3 professional teachers with teaching degrees from Germany</span></p></div>
       </div>
     </div>
   </div>
@@ -1367,7 +1538,7 @@ footer p{max-width:340px;line-height:1.7}
               <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span class="th">เอกสาร: พาสปอร์ต, วุฒิพยาบาล, ใบ RN, Transcript, ทะเบียนบ้าน, บัตรประชาชน, รูปถ่าย, CV</span><span class="en">Documents: passport, nursing degree, RN licence, transcript, house registration, ID card, photo, CV</span></li>
             </ul>
           </div>
-          <div class="honest">
+          <div class="honest" id="honest">
             <h4><svg class="ic"><use href="#i-shield"/></svg><span class="th">ความจริงที่เราบอกคุณตรง ๆ</span><span class="en">What we tell you straight</span></h4>
             <p><span class="th">โครงการนี้เป็นการลงทุนระยะยาวของทั้งสองฝ่าย: คุณต้องทำงานในออสเตรียอย่างน้อย <b>2 ปี</b> ในตำแหน่ง NA และหากออกก่อนครบสัญญา คุณอาจต้องรับผิดชอบค่าใช้จ่ายที่เราออกให้ล่วงหน้าจริง (เช่น ค่าเรียน ค่าตั๋วเครื่องบิน ค่าวีซ่า ค่าแปลเอกสาร) โดยเงื่อนไขทั้งหมดจะระบุไว้ในสัญญาอย่างชัดเจนก่อนที่คุณจะตัดสินใจ</span><span class="en">This programme is a long-term investment for both sides: you must work in Austria for at least <b>2 years</b> as an NA, and if you leave before the contract ends you may have to cover the costs we actually paid up front (such as tuition, flights, visa and document translation). All terms are set out clearly in the contract before you decide.</span></p>
           </div>
@@ -1505,7 +1676,7 @@ footer p{max-width:340px;line-height:1.7}
 <section class="faq panel-cream-2 curve-top-cream" id="faq" style="background:var(--cream-2)">
   <div class="wrap">
     <div class="sec-head">
-      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-chat"/></svg><span class="th">คำถามที่พบบ่อย · 55 ข้อ</span><span class="en">FAQ · 55 questions</span></span>
+      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-chat"/></svg><span class="th">คำถามที่พบบ่อย · 56 ข้อ</span><span class="en">FAQ · 56 questions</span></span>
       <h2 class="rv"><span class="th">ทุกคำถามที่คุณอยากรู้ก่อนตัดสินใจ</span><span class="en">Every question you want answered before you decide</span></h2>
       <p class="rv"><span class="th">รวบรวมจากคำถามที่ผู้สมัครถามเราบ่อยที่สุด ตอบตรง ทุกข้อ</span><span class="en">Collected from the questions applicants ask us most. Straight answers, every one.</span></p>
     </div>
@@ -1954,6 +2125,11 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
     addEventListener('load', function(){ if(!hasGsap){ build(); setProgress(1); } });
   })();
 
+  /* Study week: the blocks of each day grow in, the weekly total fills up */
+  var sw = document.getElementById('studyWeek'), ss = document.getElementById('studyStack');
+  if(sw && motion) g.from(sw.querySelectorAll('.wk-b'), {scaleX:0, transformOrigin:'0 50%', duration:.7, ease:'power3.out', stagger:.04, scrollTrigger:{trigger:sw, start:'top 82%', once:true}});
+  if(ss && motion) g.from(ss.children, {scaleX:0, transformOrigin:'0 50%', duration:.8, ease:'power3.out', stagger:.12, scrollTrigger:{trigger:ss, start:'top 88%', once:true}});
+
   /* Language levels light up A1 -> A2 -> B1 */
   var levels = document.getElementById('levels');
   if(levels){
@@ -2069,7 +2245,7 @@ var FAQ = [
   {g:{th:'คุณสมบัติผู้สมัคร',en:'Application requirements'}, tab:{th:'คุณสมบัติ',en:'Requirements'}, items:[
     {q:{th:'อายุผู้สมัครต้องไม่เกินเท่าไหร่?',en:'What is the maximum age for applicants?'},a:{th:'ผู้สมัครต้องมีอายุไม่เกิน 40 ปี ตามเกณฑ์คะแนนวีซ่า Red-White-Red Card ของออสเตรีย ผู้ที่อายุมากกว่า 40 ปีและมีภาษาเยอรมันระดับ A2 ขึ้นไปแล้ว สามารถติดต่อเราเพื่อพิจารณาเป็นรายกรณี',en:'Applicants must be no older than 40, under Austria’s Red-White-Red Card visa points system. Those over 40 who already have German at A2 or higher can contact us, and we will consider the case individually.'}},
     {q:{th:'หากไม่มีวุฒิปริญญาตรีพยาบาล สมัครได้ไหม?',en:'Can I apply without a Bachelor’s degree in Nursing?'},a:{th:'ไม่ได้ โครงการรับเฉพาะผู้ที่มีวุฒิปริญญาตรีพยาบาลและใบอนุญาตประกอบวิชาชีพ (RN License)',en:'No. Applicants must hold a Bachelor’s degree in Nursing and a valid RN license.'}},
-    {q:{th:'เป็นผู้ช่วยพยาบาล (PN) หรือผู้ดูแลผู้สูงอายุ สมัครได้ไหม?',en:'I’m a nurse assistant / practical nurse (PN) or a caregiver — can I apply?'},a:{th:'ขออภัย โครงการนี้รับเฉพาะพยาบาลวิชาชีพที่จบปริญญาตรี พยาบาลศาสตรบัณฑิต (4 ปี) และมีใบ RN เท่านั้น เราไม่สามารถรับผู้ช่วยพยาบาล ผู้ช่วยเหลือคนไข้ หรือผู้ดูแลได้ (ในออสเตรียคุณจะ "เริ่ม" ทำงานในตำแหน่ง NA แต่การจะเข้าร่วมได้ต้องมีวุฒิปริญญาตรีพยาบาลก่อน)',en:'We’re sorry, but no. This program is only for registered nurses with a 4-year Bachelor of Nursing degree and an RN license. We cannot accept nurse assistants, care aides, or caregivers. (In Austria you *start* working as an NA, but a Bachelor of Nursing is required to join in the first place.)'}},
+    {q:{th:'เป็นผู้ช่วยพยาบาล (PN) หรือผู้ดูแลผู้สูงอายุ สมัครได้ไหม?',en:'I’m a nurse assistant / practical nurse (PN) or a caregiver. Can I apply?'},a:{th:'ขออภัย โครงการนี้รับเฉพาะพยาบาลวิชาชีพที่จบปริญญาตรี พยาบาลศาสตรบัณฑิต (4 ปี) และมีใบ RN เท่านั้น เราไม่สามารถรับผู้ช่วยพยาบาล ผู้ช่วยเหลือคนไข้ หรือผู้ดูแลได้ (ในออสเตรียคุณจะ "เริ่ม" ทำงานในตำแหน่ง NA แต่การจะเข้าร่วมได้ต้องมีวุฒิปริญญาตรีพยาบาลก่อน)',en:'We’re sorry, but no. This program is only for registered nurses with a 4-year Bachelor of Nursing degree and an RN license. We cannot accept nurse assistants, care aides, or caregivers. (In Austria you *start* working as an NA, but a Bachelor of Nursing is required to join in the first place.)'}},
     {q:{th:'หากมีประสบการณ์ทำงานน้อย สมัครได้ไหม?',en:'Can I apply with limited nursing experience?'},a:{th:'สมัครได้ ขอเพียงมีวุฒิปริญญาตรีพยาบาลและใบ RN ตามเงื่อนไข ประสบการณ์อาจเป็นปัจจัยประกอบในการพิจารณาคัดเลือก',en:'Yes. You need a Bachelor’s degree and a valid RN license; work experience may be considered as part of selection.'}},
     {q:{th:'ใบอนุญาตประกอบวิชาชีพ (RN License) ต้องยังไม่หมดอายุใช่ไหม?',en:'Does my RN license need to be valid?'},a:{th:'ใช่ ผู้สมัครต้องมีใบอนุญาตที่ถูกต้องและใช้งานได้ตามข้อกำหนดของโครงการ',en:'Yes. You must hold a valid RN license that meets the program requirements.'}},
     {q:{th:'เอกสารที่ต้องยื่นมีอะไรบ้าง?',en:'What documents are required to apply?'},a:{th:'Passport, วุฒิปริญญาตรีพยาบาล, ใบ RN, Transcript, ทะเบียนบ้าน, บัตรประชาชน, รูปถ่าย และ CV',en:'Passport, nursing degree certificate, RN license, transcript, house registration, national ID, photos, and CV.'}},
@@ -2079,6 +2255,7 @@ var FAQ = [
     {q:{th:'เรียนออนไลน์ได้ไหม?',en:'Can I study online?'},a:{th:'ได้ ระดับ A1 และ A2 เรียนออนไลน์ทั้งหมด คุณเรียนเองด้วยวิดีโอ ไฟล์เสียง และแบบฝึกหัด แล้วจองคลาสสด 45 นาที สัปดาห์ละ 3–4 ครั้ง ตามตารางงานของคุณ',en:'Yes. A1 and A2 are fully online. You study with videos, recordings and exercises, and you book three to four 45-minute live sessions a week around your work schedule.'}},
     {q:{th:'คลาสสดเป็นอย่างไร?',en:'What happens in a live session?'},a:{th:'ก่อนคลาส คุณเรียนคำศัพท์ ไวยากรณ์ และการฟังด้วยตนเอง ในคลาส คุณฝึกใช้สิ่งที่เรียนผ่านการสนทนาและบทบาทสมมติ คลาสละ 1–5 คน ครูจึงมีเวลาฟังทุกคนและให้คำแนะนำเฉพาะตัว',en:'Before each session you study vocabulary, grammar and listening on your own. In the session you practise what you have learned through conversation and role-play. With one to five students in a session, the teacher has time to listen to each person and give specific feedback.'}},
     {q:{th:'ต้องใช้เวลาเรียนสัปดาห์ละเท่าไหร่?',en:'How many hours a week should I plan for?'},a:{th:'ประมาณ 15 ชั่วโมงต่อสัปดาห์: เรียนด้วยตนเอง 12 ชั่วโมง คลาสสด 45 นาที 3 ครั้ง และแบบทดสอบประจำสัปดาห์ 45 นาที ครูเห็นความก้าวหน้าของคุณและคอยติดตามหากคุณต้องการความช่วยเหลือ',en:'About 15 hours a week: 12 hours of independent study, three 45-minute live sessions and a 45-minute weekly test. The teacher can see your progress and follows up if you need help.'}},
+    {q:{th:'ครูผู้สอนเป็นใคร?',en:'Who are the teachers?'},a:{th:'ครูของเราทุกคนเป็นครูสอนภาษาเยอรมันโดยอาชีพ และจบปริญญาด้านการสอนจากประเทศเยอรมนี ไม่ใช่ติวเตอร์ ครูเรียนกับคุณในคลาสสดสัปดาห์ละ 3–4 ครั้ง เห็นความก้าวหน้าของคุณ และติดตามเมื่อคุณต้องการความช่วยเหลือ',en:'All of our teachers are German teachers by profession and hold teaching degrees from Germany. They are not tutors. They work with you in live sessions three to four times a week, see your progress and follow up when you need help.'}},
     {q:{th:'B1 และ B2 เรียนอย่างไร?',en:'How will B1 and B2 work?'},a:{th:'เรากำลังตัดสินใจระหว่างการเรียนออนไลน์ต่อ กับแคมป์เต็มเวลา 4–5 เดือนพร้อมที่พัก หรือเรียนที่ State Tower กรุงเทพฯ เหมือนปัจจุบัน เราจะยืนยันรายละเอียดให้ทราบภายหลัง',en:'We are still deciding between continuing online, a four- to five-month full-time camp with accommodation, or keeping the current classes at State Tower in Bangkok. We will confirm the details later.'}},
     {q:{th:'ทำงานระหว่างเรียนได้ไหม?',en:'Can I work while studying?'},a:{th:'ได้ในระดับ A1 และ A2 เพราะคุณจองคลาสสดตามตารางงานของคุณเอง แต่ควรวางแผนเวลาเรียนประมาณ 15 ชั่วโมงต่อสัปดาห์',en:'Yes, for A1 and A2: you book the live sessions around your own work schedule. Plan for about 15 hours of study a week.'}}
   ]},
