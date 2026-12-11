@@ -751,6 +751,12 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .st-zero .lbl b{display:block;font-size:15px;color:#fff;font-weight:600}
 .st-zero a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .st-cta{text-align:center;margin-top:36px}
+/* language path A1 -> B2 (journey step 2 and study section) */
+.lv-path{display:grid;gap:9px;margin-top:18px}
+.lv{display:flex;align-items:center;gap:13px;font-size:13.5px;color:rgba(255,255,255,.86);line-height:1.45}
+.lv b{flex:0 0 auto;min-width:104px;text-align:center;font-family:var(--head);font-weight:700;font-size:14.5px;line-height:1.3;border-radius:30px;padding:6px 12px;border:1px solid rgba(255,255,255,.32);color:#fff;white-space:nowrap}
+.lv.must b{border-color:var(--lime);color:var(--lime)}
+.lv.goal b{background:var(--lime);border-color:var(--lime);color:var(--forest)}
 .school-note a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 /* ================= FOOTER ================= */
@@ -1201,9 +1207,14 @@ footer p{max-width:340px;line-height:1.7}
         </div>
         <div class="stop">
           <div class="stop-card rv-r">
-            <h3><span class="th">เรียนภาษาเยอรมันออนไลน์ (A1–A2)</span><span class="en">Learn German online (A1–A2)</span></h3>
-            <p><span class="th">เรียนเองด้วยวิดีโอและแบบฝึกหัด แล้วฝึกพูดในคลาสสด 45 นาที สัปดาห์ละ 3–4 ครั้ง จองเวลาได้ตามตารางงานของคุณ</span><span class="en">Study on your own with videos and exercises, then practise speaking in 45-minute live sessions, three to four times a week, booked around your work schedule</span></p>
-            <div class="stop-tags"><span><svg class="ic"><use href="#i-clock"/></svg><span class="th">A1 ≈ 11 สัปดาห์ · A2 ≈ 22 สัปดาห์</span><span class="en">A1 ≈ 11 weeks · A2 ≈ 22 weeks</span></span><span><svg class="ic"><use href="#i-wallet"/></svg><span class="th">ทุนสนับสนุนหลังผ่าน A2</span><span class="en">Support allowance after passing A2</span></span></div>
+            <h3><span class="th">เรียนภาษาเยอรมัน จาก A1 ถึง B2</span><span class="en">Learn German, from A1 to B2</span></h3>
+            <p><span class="th">A1 และ A2 เรียนออนไลน์ตามตารางงาน<span class="nw">ของคุณ</span> จากนั้นเรียนต่อจนถึง B1 และเราเตรียมคุณต่อถึง B1+ จนถึง B2 ก่อนเดินทาง คุณจึงไม่ต้องทำงานไปด้วยเรียนภาษาไปด้วย<span class="nw">ที่ออสเตรีย</span> และการรับรองวุฒิ<span class="nw">เร็วขึ้นมาก</span></span><span class="en">A1 and A2 are online, around your work schedule. After that you continue to B1, and we prepare you further, to B1+ and up to B2, before you travel. So you do not have to work and study German at the same time in Austria, and your degree recognition goes much faster.</span></p>
+            <div class="lv-path">
+              <div class="lv"><b>A1 · A2</b><span><span class="th">ออนไลน์ ประมาณ 22 สัปดาห์</span><span class="en">Online, about 22 weeks</span></span></div>
+              <div class="lv must"><b>B1</b><span><span class="th">ระดับขั้นต่ำสำหรับ<span class="nw">การไปทำงาน</span><span class="nw">ที่ออสเตรีย</span></span><span class="en">The minimum level for working in Austria</span></span></div>
+              <div class="lv goal"><b><span class="th">B1+ ถึง B2</span><span class="en">B1+ to B2</span></b><span><span class="th">เราเตรียมให้ก่อนเดินทาง</span><span class="en">Our extra preparation before you travel</span></span></div>
+            </div>
+            <div class="stop-tags"><span><svg class="ic"><use href="#i-wallet"/></svg><span class="th">ทุนสนับสนุนหลังผ่าน A2</span><span class="en">Support allowance after passing A2</span></span></div>
           </div>
           <div class="stop-mark" data-stop="2"><span class="n">02</span><svg class="ic"><use href="#i-cap"/></svg></div>
           <div class="stop-photo rv-l"><picture><source type="image/webp" srcset="assets/class-teacher.webp"><img loading="lazy" decoding="async" src="assets/class-teacher.jpg" alt="ห้องเรียนภาษาเยอรมัน"></picture><span class="cap"><span class="th">ครูของเราเอง</span><span class="en">Our own teachers</span></span></div>
@@ -1220,7 +1231,7 @@ footer p{max-width:340px;line-height:1.7}
         <div class="stop">
           <div class="stop-card rv-r">
             <h3><span class="th">เริ่มงานและเติบโตในออสเตรีย</span><span class="en">Start work and grow in Austria</span></h3>
-            <p><span class="th">เริ่มทำงานเป็น NA เตรียมสอบ B2 ควบคู่กับการทำงาน รับรองวุฒิ แล้วก้าวสู่ RN (DGKP) พร้อมทีมของเราที่ดูแลการปรับตัว</span><span class="en">Start working as an NA, prepare for B2 alongside work, get your degree recognised, then move up to RN (DGKP), with our team supporting your integration</span></p>
+            <p><span class="th">เริ่มทำงานเป็น NA ด้วยภาษาที่พร้อมแล้ว เข้าสู่การรับรองวุฒิได้เร็วขึ้น แล้วก้าวสู่ RN (DGKP) พร้อมทีมของเราที่ดูแลการปรับตัว</span><span class="en">Start working as an NA with your German already in place, move into degree recognition sooner, then step up to RN (DGKP), with our team supporting your integration</span></p>
             <div class="stop-tags"><span><svg class="ic"><use href="#i-trend"/></svg><span class="th">NA → PFA → RN</span><span class="en">NA → PFA → RN</span></span><span><svg class="ic"><use href="#i-clock"/></svg><span class="th">RN ≈ 6–18 เดือน</span><span class="en">RN ≈ 6–18 months</span></span></div>
           </div>
           <div class="stop-mark" data-stop="4"><span class="n">04</span><svg class="ic"><use href="#i-steth"/></svg></div>
@@ -1336,11 +1347,13 @@ footer p{max-width:340px;line-height:1.7}
       </div>
       <div class="levels rv" id="levels">
         <span class="level">A1</span><span class="dur"><span class="th">≈ 11 สัปดาห์</span><span class="en">≈ 11 weeks</span></span><span class="level-arrow"></span><span class="level">A2</span>
-        <span class="dur"><span class="th">≈ 22 สัปดาห์ (รวม)</span><span class="en">≈ 22 weeks (in total)</span></span>
+        <span class="dur"><span class="th">≈ 22 สัปดาห์ (รวม)</span><span class="en">≈ 22 weeks (in total)</span></span><span class="level-arrow"></span><span class="level">B1</span>
+        <span class="dur"><span class="th">ขั้นต่ำที่ต้องมี</span><span class="en">minimum required</span></span><span class="level-arrow"></span><span class="level">B2</span>
+        <span class="dur"><span class="th">เป้าหมายของเรา</span><span class="en">our target</span></span>
       </div>
       <div class="school-note rv">
         <svg class="ic"><use href="#i-info"/></svg>
-        <span class="th">ควรวางแผนเวลาเรียน <b>ประมาณ 15 ชั่วโมงต่อสัปดาห์</b> <a href="#study">ดูตัวอย่างหนึ่งสัปดาห์และแผน 22 สัปดาห์</a> ส่วน B1 และ B2 เราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">Plan for <b>about 15 hours a week</b>. <a href="#study">See an example week and the 22-week plan</a>. For B1 and B2 we will announce the format later.</span>
+        <span class="th">ควรวางแผนเวลาเรียน <b>ประมาณ 15 ชั่วโมงต่อสัปดาห์</b> <a href="#study">ดูตัวอย่างหนึ่งสัปดาห์และแผน 22 สัปดาห์</a> หลัง A2 คุณเรียนต่อถึง B1 ซึ่งเป็นระดับขั้นต่ำสำหรับการไปทำงาน และเราเตรียมคุณต่อถึง B1+ จนถึง B2 ก่อนเดินทาง รูปแบบและตารางเรียนของ B1 และ B2 เราจะแจ้งให้ทราบภายหลัง</span><span class="en">Plan for <b>about 15 hours a week</b>. <a href="#study">See an example week and the 22-week plan</a>. After A2 you continue to B1, the minimum level for working in Austria, and we prepare you further, to B1+ and up to B2, before you travel. We will announce the format and schedule for B1 and B2 later.</span>
       </div>
     </div>
   </div>
@@ -1393,7 +1406,22 @@ footer p{max-width:340px;line-height:1.7}
         <div><div class="pl-level">A2<small><span class="th">ประมาณ 11 สัปดาห์</span><span class="en">about 11 weeks</span></small></div><div class="pl-steps"><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>12–17</p><p class="pl-what"><span class="th">A2 ช่วงแรก</span><span class="en">A2, first half</span></p><span class="pl-chip"><svg class="ic"><use href="#i-check"/></svg><span class="th">วัดผลกลางระดับ</span><span class="en">Progress check</span></span></div><div class="pl-step"><p class="pl-wk"><small><span class="th">สัปดาห์ที่</span><span class="en">Weeks</span></small>18–22</p><p class="pl-what"><span class="th">A2 ช่วงหลัง</span><span class="en">A2, second half</span></p><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A2</span><span class="en">A2 exam</span></span></div></div></div>
       </div>
       <div class="st-pace"><svg class="ic"><use href="#i-info"/></svg><p><span class="th"><b>นี่คือจังหวะที่เราแนะนำ</b> ระยะเวลาจริงขึ้นอยู่กับคุณ หากคุณมีเวลาเรียนมากกว่านี้ คุณจบได้เร็วกว่า หากสัปดาห์ไหนเรียนได้น้อยกว่า ก็ใช้เวลานานขึ้นได้ คุณเลื่อนระดับเมื่อสอบผ่าน ไม่ใช่ตามปฏิทิน</span><span class="en"><b>This is our recommended pace.</b> How long it really takes depends on you. With more study time you can finish sooner. In weeks when you manage less, it simply takes longer. You move on when you pass the exam, not by the calendar.</span></p></div>
-      <p class="st-note"><span class="th">แผนนี้ครอบคลุมระดับ A1 และ A2 สอบ A1 และ A2 กับเราเอง หากไม่ผ่านสามารถสอบใหม่ได้ เมื่อผ่าน A2 คุณจะได้รับทุนสนับสนุน และเรียนต่อ B1 และ B2 ซึ่งเราจะแจ้งรูปแบบการเรียนให้ทราบภายหลัง</span><span class="en">This plan covers A1 and A2. We hold the A1 and A2 exams ourselves, and you can retake them. After passing A2 you receive the support allowance and continue with B1 and B2; we will announce that format later.</span></p>
+      <p class="st-note"><span class="th">แผนนี้ครอบคลุมระดับ A1 และ A2 สอบ A1 และ A2 กับเราเอง หากไม่ผ่านสามารถสอบใหม่ได้ เมื่อผ่าน A2 คุณจะได้รับทุนสนับสนุน และเรียนต่อตามเส้นทางด้านล่าง</span><span class="en">This plan covers A1 and A2. We hold the A1 and A2 exams ourselves, and you can retake them. After passing A2 you receive the support allowance and continue along the path below.</span></p>
+    </div>
+
+    <div class="st-card st-plan rv" id="after-a2">
+      <h3><span class="th">A2 ยังไม่ใช่จุดสิ้นสุด: เราพาคุณไปถึง B1 และไกลกว่านั้น</span><span class="en">A2 is not the end: we take you to B1 and beyond</span></h3>
+      <p class="st-sub"><span class="th">ในการไปทำงานที่ออสเตรีย คุณต้องมีภาษาเยอรมันระดับ B1 เป็นอย่างน้อย เราเตรียมคุณต่อถึง B1+ จนถึง B2 ตั้งแต่อยู่ที่ไทย</span><span class="en">To work in Austria you need German at B1 as a minimum. We prepare you further, to B1+ and up to B2, while you are still in Thailand.</span></p>
+      <div class="lv-path">
+              <div class="lv"><b>A1 · A2</b><span><span class="th">แผนด้านบน: ออนไลน์ ประมาณ 22 สัปดาห์</span><span class="en">The plan above: online, about 22 weeks</span></span></div>
+              <div class="lv must"><b>B1</b><span><span class="th">ระดับขั้นต่ำสำหรับ<span class="nw">การไปทำงาน</span><span class="nw">ที่ออสเตรีย</span></span><span class="en">The minimum level for working in Austria</span></span></div>
+              <div class="lv goal"><b><span class="th">B1+ ถึง B2</span><span class="en">B1+ to B2</span></b><span><span class="th">เราเตรียมให้ก่อนเดินทาง</span><span class="en">Our extra preparation before you travel</span></span></div>
+            </div>
+      <div class="st-list" style="margin-top:20px">
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">คุณไม่ต้องทำงานไปด้วย เรียนภาษาไปด้วย<span class="nw">ที่ออสเตรีย</span></span><span class="en">You do not have to work and study German at the same time in Austria</span></span></div>
+            <div class="st-li"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="th">การรับรองวุฒิวิชาชีพของคุณเร็วขึ้นมาก</span><span class="en">Your professional recognition goes much faster</span></span></div>
+      </div>
+      <p class="st-note"><span class="th">รูปแบบและตารางเรียนของ B1 และ B2 เราจะแจ้ง<span class="nw">ให้ทราบภายหลัง</span></span><span class="en">We will announce the format and schedule for B1 and B2 later.</span></p>
     </div>
 
     <div class="st-teach">
@@ -1689,7 +1717,7 @@ footer p{max-width:340px;line-height:1.7}
 <section class="faq panel-cream-2 curve-top-cream" id="faq" style="background:var(--cream-2)">
   <div class="wrap">
     <div class="sec-head">
-      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-chat"/></svg><span class="th">คำถามที่พบบ่อย · 56 ข้อ</span><span class="en">FAQ · 56 questions</span></span>
+      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-chat"/></svg><span class="th">คำถามที่พบบ่อย · 57 ข้อ</span><span class="en">FAQ · 57 questions</span></span>
       <h2 class="rv"><span class="th">ทุกคำถามที่คุณอยากรู้ก่อนตัดสินใจ</span><span class="en">Every question you want answered before you decide</span></h2>
       <p class="rv"><span class="th">รวบรวมจากคำถามที่ผู้สมัครถามเราบ่อยที่สุด ตอบตรง ทุกข้อ</span><span class="en">Collected from the questions applicants ask us most. Straight answers, every one.</span></p>
     </div>
@@ -2270,7 +2298,8 @@ var FAQ = [
     {q:{th:'คลาสสดเป็นอย่างไร?',en:'What happens in a live session?'},a:{th:'ก่อนคลาส คุณเรียนคำศัพท์ ไวยากรณ์ และการฟังด้วยตนเอง ในคลาส คุณฝึกใช้สิ่งที่เรียนผ่านการสนทนาและบทบาทสมมติ คลาสละ 1–5 คน ครูจึงมีเวลาฟังทุกคนและให้คำแนะนำเฉพาะตัว',en:'Before each session you study vocabulary, grammar and listening on your own. In the session you practise what you have learned through conversation and role-play. With one to five students in a session, the teacher has time to listen to each person and give specific feedback.'}},
     {q:{th:'ต้องใช้เวลาเรียนสัปดาห์ละเท่าไหร่?',en:'How many hours a week should I plan for?'},a:{th:'ประมาณ 15 ชั่วโมงต่อสัปดาห์: เรียนด้วยตนเอง 12 ชั่วโมง คลาสสด 45 นาที 3 ครั้ง และแบบทดสอบประจำสัปดาห์ 45 นาที ครูเห็นความก้าวหน้าของคุณและคอยติดตามหากคุณต้องการความช่วยเหลือ',en:'About 15 hours a week: 12 hours of independent study, three 45-minute live sessions and a 45-minute weekly test. The teacher can see your progress and follows up if you need help.'}},
     {q:{th:'ครูผู้สอนเป็นใคร?',en:'Who are the teachers?'},a:{th:'ครูของเราทุกคนเป็นครูสอนภาษาเยอรมันโดยอาชีพ และจบปริญญาด้านการสอนจากประเทศเยอรมนี ไม่ใช่ติวเตอร์ ครูเรียนกับคุณในคลาสสดสัปดาห์ละ 3–4 ครั้ง เห็นความก้าวหน้าของคุณ และติดตามเมื่อคุณต้องการความช่วยเหลือ',en:'All of our teachers are German teachers by profession and hold teaching degrees from Germany. They are not tutors. They work with you in live sessions three to four times a week, see your progress and follow up when you need help.'}},
-    {q:{th:'B1 และ B2 เรียนอย่างไร?',en:'How will B1 and B2 work?'},a:{th:'เรากำลังตัดสินใจระหว่างการเรียนออนไลน์ต่อ กับแคมป์เต็มเวลา 4–5 เดือนพร้อมที่พัก หรือเรียนที่ State Tower กรุงเทพฯ เหมือนปัจจุบัน เราจะยืนยันรายละเอียดให้ทราบภายหลัง',en:'We are still deciding between continuing online, a four- to five-month full-time camp with accommodation, or keeping the current classes at State Tower in Bangkok. We will confirm the details later.'}},
+    {q:{th:'ต้องเรียนภาษาเยอรมันถึงระดับไหน?',en:'What level of German do I need?'},a:{th:'ในการไปทำงานที่ออสเตรีย คุณต้องมีระดับ B1 เป็นอย่างน้อย เราเตรียมคุณต่อถึง B1+ จนถึง B2 ตั้งแต่อยู่ที่ไทย คุณจึงไม่ต้องทำงานไปด้วยเรียนภาษาไปด้วยที่ออสเตรีย และการรับรองวุฒิวิชาชีพเร็วขึ้นมาก',en:'To work in Austria you need B1 as a minimum. We prepare you further, to B1+ and up to B2, while you are still in Thailand. So you do not have to work and study German at the same time in Austria, and your professional recognition goes much faster.'}},
+    {q:{th:'B1 และ B2 เรียนอย่างไร?',en:'How will B1 and B2 work?'},a:{th:'หลังผ่าน A2 คุณเรียนต่อถึง B1 และเราเตรียมคุณต่อถึง B1+ จนถึง B2 ก่อนเดินทาง สำหรับรูปแบบการเรียน เรากำลังตัดสินใจระหว่างการเรียนออนไลน์ต่อ กับแคมป์เต็มเวลา 4–5 เดือนพร้อมที่พัก หรือเรียนที่ State Tower กรุงเทพฯ เหมือนปัจจุบัน เราจะยืนยันรายละเอียดให้ทราบภายหลัง',en:'After A2 you continue to B1, and we prepare you further, to B1+ and up to B2, before you travel. For the format we are still deciding between continuing online, a four- to five-month full-time camp with accommodation, or keeping the current classes at State Tower in Bangkok. We will confirm the details later.'}},
     {q:{th:'ทำงานระหว่างเรียนได้ไหม?',en:'Can I work while studying?'},a:{th:'ได้ในระดับ A1 และ A2 เพราะคุณจองคลาสสดตามตารางงานของคุณเอง แต่ควรวางแผนเวลาเรียนประมาณ 15 ชั่วโมงต่อสัปดาห์',en:'Yes, for A1 and A2: you book the live sessions around your own work schedule. Plan for about 15 hours of study a week.'}}
   ]},
   {g:{th:'ภาษา · การสอบ · เงินสนับสนุน',en:'Language · Exams · Financial support'}, tab:{th:'ภาษา & การสอบ',en:'Language & exams'}, items:[
@@ -2282,7 +2311,7 @@ var FAQ = [
     {q:{th:'หลังผ่าน B1 จะได้ทำงานเป็น NA ก่อนใช่ไหม?',en:'Will I work as an NA first after B1?'},a:{th:'ใช่ เริ่มทำงานเป็น NA ก่อน แล้วดำเนินการเข้าสู่กระบวนการรับรองวิชาชีพ (RN)',en:'Yes. You start as an NA, then proceed toward RN recognition.'}},
     {q:{th:'หากสอบ B1 หรือ B2 ไม่ผ่าน สอบใหม่ได้ไหม ใครจ่ายค่าสอบ?',en:'Can I retake B1/B2, and who pays?'},a:{th:'สอบใหม่ได้ โดยปกติผู้สมัครเป็นผู้รับผิดชอบค่าสอบใหม่',en:'Yes, you may retake them; the applicant is usually responsible for the retake fee.'}},
     {q:{th:'หากเรียนไม่ทันหรือสอบไม่ผ่านตามกำหนด จะเป็นอย่างไร?',en:'What if I can’t finish or pass on schedule?'},a:{th:'ควรปฏิบัติตามแผนการเรียน หากไม่ผ่านตามเวลาที่กำหนด อาจกระทบกำหนดการและขั้นตอนถัดไป ขึ้นอยู่กับการพิจารณาของโครงการ',en:'Follow the study plan; missing the timeline may affect your schedule and next steps, subject to program consideration.'}},
-    {q:{th:'ระหว่างทำงานเป็น NA เตรียมสอบ B2 ได้ไหม?',en:'Can I prepare for B2 while working as an NA?'},a:{th:'ได้ สามารถเตรียมสอบ B2 ควบคู่การทำงาน โดยบริหารเวลาให้เหมาะกับตารางงานและข้อกำหนดของโรงพยาบาล',en:'Yes, alongside work, managing your time around the hospital schedule.'}},
+    {q:{th:'ระหว่างทำงานเป็น NA เตรียมสอบ B2 ได้ไหม?',en:'Can I prepare for B2 while working as an NA?'},a:{th:'เป้าหมายของเราคือเตรียมคุณถึง B1+ จนถึง B2 ก่อนเดินทาง หากยังไม่ถึง B2 คุณเตรียมสอบควบคู่การทำงานได้ โดยบริหารเวลาให้เหมาะกับตารางงานและข้อกำหนดของโรงพยาบาล',en:'Our aim is to prepare you to B1+ and up to B2 before you travel. If you are not at B2 yet, you can prepare alongside work, managing your time around your shifts and the hospital’s requirements.'}},
     {q:{th:'หากสอบผ่าน B2 ที่ไทย จะเป็น RN ได้ทันทีไหม?',en:'If I pass B2 in Thailand, am I an RN immediately?'},a:{th:'ยังไม่ได้ ต้องผ่านขั้นตอนการรับรองวิชาชีพในออสเตรียก่อน',en:'Not immediately, you must complete the professional recognition process in Austria first.'}},
     {q:{th:'หลังผ่าน B2 ใช้เวลานานเท่าไหร่จึงเป็น RN?',en:'How long to become an RN after B2?'},a:{th:'ประมาณ 6–18 เดือน ขึ้นอยู่กับกระบวนการรับรองวุฒิและการตรวจเอกสาร',en:'Around 6–18 months, depending on the recognition process and document review.'}}
   ]},
