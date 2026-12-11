@@ -649,6 +649,8 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .radio-opt:has(input:checked){border-color:var(--emerald);background:rgba(15,123,104,.06)}
 .degree-block{display:flex;gap:11px;align-items:flex-start;margin-top:12px;background:rgba(190,55,55,.07);border:1px solid rgba(190,55,55,.28);border-radius:14px;padding:13px 16px;font-size:13.5px;color:#a33;line-height:1.6}
 .degree-block[hidden]{display:none}
+.degree-block.ok{background:rgba(6,81,63,.06);border-color:rgba(6,81,63,.24);color:#1d4a3d}
+.degree-block.ok svg{color:#0F7B68}
 .degree-block svg{width:20px;height:20px;color:#c0504d;flex-shrink:0;margin-top:1px}
 .why-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--emerald);background:none;border:0;padding:2px 0;cursor:pointer}
 .why-link svg{width:15px;height:15px}
@@ -1539,7 +1541,7 @@ footer p{max-width:340px;line-height:1.7}
           <div class="q"><span class="th">ทักษะภาษาอังกฤษของคุณ?</span><span class="en">Your English level?</span></div>
           <div class="qs"><span class="th">ข้อ 3 จาก 3 · ภาษาอังกฤษช่วยให้เรียนเยอรมันได้เร็วขึ้นมาก</span><span class="en">Question 3 of 3 · English makes learning German much faster</span></div>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-k="english" data-v="ยังไม่มีพื้นฐาน" data-ok="0" data-msg="โครงการนี้ต้องมีพื้นฐานภาษาอังกฤษอย่างน้อยระดับ A1 (แนะนำ A2) จึงยังไม่สามารถรับใบสมัครได้ในขณะนี้ คุณสามารถเริ่มเรียนภาษาอังกฤษด้วยตัวเองก่อน แล้วกลับมาหาเราได้เสมอ 🌿"><span class="k">A</span><span class="th">ยังไม่มีพื้นฐานเลย</span><span class="en">No basics yet</span></button>
+            <button type="button" class="quiz-opt" data-k="english" data-v="ยังไม่มีพื้นฐาน" data-ok="1"><span class="k">A</span><span class="th">ยังไม่มีพื้นฐานเลย</span><span class="en">No basics yet</span></button>
             <button type="button" class="quiz-opt" data-k="english" data-v="A1" data-ok="1"><span class="k">B</span><span class="th">ระดับ A1</span><span class="en">Level A1</span></button>
             <button type="button" class="quiz-opt" data-k="english" data-v="A2" data-ok="1"><span class="k">C</span><span class="th">ระดับ A2</span><span class="en">Level A2</span></button>
             <button type="button" class="quiz-opt" data-k="english" data-v="สูงกว่า A2" data-ok="1"><span class="k">D</span><span class="th">สูงกว่าระดับ A2</span><span class="en">Above A2</span></button>
@@ -1808,9 +1810,9 @@ footer p{max-width:340px;line-height:1.7}
             <label class="radio-opt"><input type="radio" name="ภาษาอังกฤษ" value="สูงกว่า A2"><span class="th">สูงกว่าระดับ A2</span><span class="en">Above A2</span></label>
           </div>
           <button type="button" class="why-link" data-modal-open="whyenglish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="th">ทำไมภาษาอังกฤษจึงสำคัญ?</span><span class="en">Why does English matter?</span></button>
-          <div class="degree-block" id="engBlock" hidden>
+          <div class="degree-block ok" id="engBlock" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-            <span class="th">โครงการนี้ต้องมีพื้นฐานภาษาอังกฤษอย่างน้อยระดับ A1 (แนะนำ A2) จึงยังไม่สามารถรับใบสมัครนี้ได้ในขณะนี้ หากคุณเริ่มเรียนแล้ว ยินดีต้อนรับคุณอีกครั้ง 🌿</span><span class="en">This programme requires English at A1 at least (A2 recommended), so we cannot accept this application at the moment. Once you have started learning, you are welcome again 🌿</span>
+            <span class="th">ไม่เป็นไร คุณยังสมัครได้ ครูของเราจะประเมินก่อน คุณอาจได้เรียนหลักสูตรเตรียมความพร้อมสั้น ๆ และเริ่มบทเรียน A1 ด้วยตนเองได้ทันที 🌿</span><span class="en">No problem, you can still apply. Our teacher assesses you first. You may take a short preparatory course, and you can start the A1 lessons on your own right away 🌿</span>
           </div>
         </div>
         <div class="fstep"><i>3</i><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></div>
@@ -1989,8 +1991,8 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
     <div class="modal-head"><h3><span class="th">ทำไมภาษาอังกฤษจึงสำคัญ?</span><span class="en">Why does English matter?</span></h3><button class="modal-close" data-modal-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
       <p><span class="th">ภาษาเยอรมันใช้ตัวอักษรเกือบเหมือนกับภาษาอังกฤษ เพราะเป็น<strong>อักษรละตินชุดเดียวกัน</strong> ดังนั้นถ้าคุณมีพื้นฐานภาษาอังกฤษอยู่แล้ว การเรียนภาษาเยอรมันกับเราจะง่ายและเร็วขึ้นมาก</span><span class="en">German uses almost the same letters as English, because both use <strong>the same Latin alphabet</strong>. So if you already have some English, learning German with us becomes much easier and faster.</span></p>
-      <p><span class="th">ถ้าตอนนี้คุณยังไม่มีพื้นฐานภาษาอังกฤษ ไม่ต้องกังวล คุณสามารถเริ่มเรียนด้วยตัวเองก่อนได้ (ส่วนภาษาอังกฤษนี้คุณเรียนเองก่อน ไม่ได้เรียนกับเรา)</span><span class="en">If you have no English yet, do not worry: you can start learning on your own first. (You learn the English yourself beforehand, not with us.)</span></p>
-      <p><span class="th">เพียงคุณมีภาษาอังกฤษระดับ <strong>A1</strong> หรืออย่างน้อย <strong>A2</strong> ก่อน เส้นทางการเรียนภาษาเยอรมันของคุณก็จะราบรื่นและเร็วขึ้นมาก และเราพร้อมต้อนรับคุณเสมอเมื่อคุณพร้อม 🌿</span><span class="en">Once you have English at <strong>A1</strong>, or ideally <strong>A2</strong>, your path to German will be much smoother and faster, and we are always ready to welcome you when you are ready 🌿</span></p>
+      <p><span class="th">ถ้าตอนนี้คุณยังไม่มีพื้นฐานภาษาอังกฤษ ไม่ต้องกังวล คุณยังสมัครได้ ครูของเราจะประเมินก่อน คุณอาจได้เรียนหลักสูตรเตรียมความพร้อมสั้น ๆ และเริ่มบทเรียน A1 ด้วยตนเองได้ทันที</span><span class="en">If you have no English yet, do not worry: you can still apply. Our teacher assesses you first. You may take a short preparatory course, and you can start the A1 lessons on your own right away.</span></p>
+      <p><span class="th">หากคุณมีภาษาอังกฤษระดับ <strong>A1</strong> หรือ <strong>A2</strong> อยู่แล้ว เส้นทางการเรียนภาษาเยอรมันของคุณจะราบรื่นและเร็วขึ้น 🌿</span><span class="en">If you already have English at <strong>A1</strong> or <strong>A2</strong>, your path to German will be smoother and faster 🌿</span></p>
     </div>
   </div>
 </div>
@@ -2292,7 +2294,7 @@ var FAQ = [
     {q:{th:'หากมีประสบการณ์ทำงานน้อย สมัครได้ไหม?',en:'Can I apply with limited nursing experience?'},a:{th:'สมัครได้ ขอเพียงมีวุฒิปริญญาตรีพยาบาลและใบ RN ตามเงื่อนไข ประสบการณ์อาจเป็นปัจจัยประกอบในการพิจารณาคัดเลือก',en:'Yes. You need a Bachelor’s degree and a valid RN license; work experience may be considered as part of selection.'}},
     {q:{th:'ใบอนุญาตประกอบวิชาชีพ (RN License) ต้องยังไม่หมดอายุใช่ไหม?',en:'Does my RN license need to be valid?'},a:{th:'ใช่ ผู้สมัครต้องมีใบอนุญาตที่ถูกต้องและใช้งานได้ตามข้อกำหนดของโครงการ',en:'Yes. You must hold a valid RN license that meets the program requirements.'}},
     {q:{th:'เอกสารที่ต้องยื่นมีอะไรบ้าง?',en:'What documents are required to apply?'},a:{th:'Passport, วุฒิปริญญาตรีพยาบาล, ใบ RN, Transcript, ทะเบียนบ้าน, บัตรประชาชน, รูปถ่าย และ CV',en:'Passport, nursing degree certificate, RN license, transcript, house registration, national ID, photos, and CV.'}},
-    {q:{th:'หากพูดภาษาอังกฤษไม่ได้ สมัครได้ไหม?',en:'Can I apply if I can’t speak English?'},a:{th:'สมัครได้ แต่แนะนำให้มีพื้นฐานภาษาอังกฤษระดับ A2 ขึ้นไป เพื่อช่วยในการเรียนและการใช้ชีวิต',en:'Yes, but English at around A2 level is recommended to support learning and daily life.'}},
+    {q:{th:'หากพูดภาษาอังกฤษไม่ได้ สมัครได้ไหม?',en:'Can I apply if I can’t speak English?'},a:{th:'สมัครได้ ภาษาอังกฤษช่วยให้เรียนเยอรมันง่ายขึ้น แต่ไม่ใช่เงื่อนไข หากยังไม่มีพื้นฐาน ครูของเราจะประเมินก่อน คุณอาจได้เรียนหลักสูตรเตรียมความพร้อมสั้น ๆ และเริ่มบทเรียน A1 ด้วยตนเองได้ทันที',en:'Yes. English makes learning German easier, but it is not a condition. If you have no English yet, our teacher assesses you first. You may take a short preparatory course, and you can start the A1 lessons on your own right away.'}},
     {q:{th:'ขั้นตอนการเข้าร่วมโครงการมีอะไรบ้าง?',en:'What are the steps to join?'},a:{th:'สมัคร → ส่งเอกสาร → สัมภาษณ์ → เรียนภาษาเยอรมัน → สอบตามระดับ → สัมภาษณ์กับโรงพยาบาลพาร์ตเนอร์ → ดำเนินการวีซ่า → เดินทางไปออสเตรีย',en:'Apply → submit documents → interview → German training → language exams → partner-hospital interview → visa → travel to Austria.'}},
     {q:{th:'เรียนภาษาเยอรมันเองแล้วนำผล B1 มายื่นได้ไหม?',en:'Can I study German myself and submit a B1 certificate?'},a:{th:'ได้ หากเป็นผลสอบจากสถาบันที่ได้รับการยอมรับ',en:'Yes, if the certificate is from a recognized institution.'}},
     {q:{th:'เรียนออนไลน์ได้ไหม?',en:'Can I study online?'},a:{th:'ได้ ระดับ A1 และ A2 เรียนออนไลน์ทั้งหมด คุณเรียนเองด้วยวิดีโอ ไฟล์เสียง และแบบฝึกหัด แล้วจองคลาสสด 45 นาที สัปดาห์ละ 3–4 ครั้ง ตามตารางงานของคุณ',en:'Yes. A1 and A2 are fully online. You study with videos, recordings and exercises, and you book three to four 45-minute live sessions a week around your work schedule.'}},
@@ -2627,9 +2629,13 @@ var FAQ = [
   // Qualifying gates: unqualified applicants cannot submit -> keeps the Meta Pixel Lead signal clean (only real prospects)
   var GATES=[
     {name:'วุฒิพยาบาล', key:'degree', bad:'ยังไม่มีวุฒิ', el:document.getElementById('degreeBlock')},
-    {name:'อายุ', key:'age', bad:'เกิน 40 ปี, ยังไม่มีภาษาเยอรมัน', el:document.getElementById('ageBlock')},
-    {name:'ภาษาอังกฤษ', key:'english', bad:'ยังไม่มีพื้นฐาน', el:document.getElementById('engBlock')}
+    {name:'อายุ', key:'age', bad:'เกิน 40 ปี, ยังไม่มีภาษาเยอรมัน', el:document.getElementById('ageBlock')}
   ];
+  // English is no longer a gate (11 Dec 2026): applicants without English may apply; a note tells them a teacher assesses them first
+  var engNote=document.getElementById('engBlock');
+  form.querySelectorAll('input[name="ภาษาอังกฤษ"]').forEach(function(r){
+    r.addEventListener('change', function(){ if(engNote) engNote.hidden=!(r.checked && r.value==='ยังไม่มีพื้นฐาน'); });
+  });
   function firstBlocked(){
     var first=null;
     GATES.forEach(function(g){
