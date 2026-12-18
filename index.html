@@ -571,29 +571,6 @@ html.js .rv,html.js .rv-l,html.js .rv-r,html.js .rv-s,html.js .rv-stagger>*{opac
 .safe-row .s .ic{width:30px;height:30px}
 .safe-row .s.lime{background:var(--lime);color:var(--forest)}
 
-/* ================= PARTNER (PRTR) ================= */
-.partner-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,60px);align-items:center}
-.partner-card{background:#fff;border-radius:26px;padding:clamp(26px,3vw,36px);box-shadow:0 34px 80px rgba(0,0,0,.35);position:relative}
-.partner-card .plogo{display:block;width:min(100%,280px);height:auto;margin:6px 0 22px}
-.partner-card .pline{font-size:14.5px;color:var(--ink-2);line-height:1.6}
-.partner-card .pline b{color:var(--forest)}
-.partner-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.pstat{background:var(--cream-2);border:1px solid var(--divider);border-radius:16px;padding:14px 16px}
-.pstat b{display:block;font-family:var(--head);font-weight:800;font-size:26px;line-height:1.1;color:var(--forest)}
-.pstat b small{font-size:.55em;font-weight:600;color:var(--emerald);margin-left:2px}
-.pstat span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.4}
-.partner-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-family:var(--head);font-weight:600;font-size:13.5px;color:var(--emerald)}
-.partner-link .ic{width:15px;height:15px}
-.partner-link:hover{text-decoration:underline}
-.partner-copy p{font-size:16px;color:rgba(255,255,255,.86);margin:18px 0 22px}
-.ptasks{display:grid;gap:10px}
-.ptask{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
-.ptask .ico{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--forest);display:grid;place-items:center;flex-shrink:0}
-.ptask .ico .ic{width:22px;height:22px}
-.ptask b{display:block;font-weight:600;font-size:15.5px;color:#fff}
-.ptask small{display:block;font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.5}
-.partner-why{display:flex;gap:12px;align-items:flex-start;margin-top:18px;background:rgba(201,229,78,.12);border:1px solid rgba(201,229,78,.35);border-radius:16px;padding:14px 16px;font-size:14px;color:rgba(255,255,255,.92);line-height:1.6}
-.partner-why .ic{width:20px;height:20px;color:var(--lime);flex-shrink:0;margin-top:2px}
 
 /* ================= FAQ ================= */
 .faq-wrap{max-width:860px;margin:0 auto}
@@ -842,7 +819,7 @@ footer p{max-width:340px;line-height:1.7}
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr}
   .hero-side{align-items:flex-start}
-  .trust-grid,.opp-grid,.orbit-grid,.about-grid,.quiz-grid,.cta-grid,.partner-grid{grid-template-columns:1fr}
+  .trust-grid,.opp-grid,.orbit-grid,.about-grid,.quiz-grid,.cta-grid{grid-template-columns:1fr}
   .cta-copy{position:static}
   .team-grid{grid-template-columns:repeat(2,1fr)}
   .team-grid.three{grid-template-columns:repeat(2,1fr);max-width:600px}
@@ -982,11 +959,6 @@ footer p{max-width:340px;line-height:1.7}
   .team-grid.three .member.teachers .tc-ic .ic{width:32px;height:32px}
   .team-grid.three .member.teachers .tc-num{font-size:38px}
   .assured-card{padding:24px 20px 22px}
-  .partner-card{padding:22px 20px}
-  .partner-card .plogo{width:min(100%,220px);margin:4px 0 16px}
-  .pstat b{font-size:22px}
-  .ptask{padding:12px 14px}
-  .ptask .ico{width:40px;height:40px}
   .proof{padding:16px}
   .proof .ico{width:44px;height:44px;border-radius:14px}
   .fstep{margin:18px 0 10px}
@@ -1096,7 +1068,6 @@ footer p{max-width:340px;line-height:1.7}
     <a href="#about" class="mn"><span class="mi"><svg class="ic"><use href="#i-users"/></svg></span><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
     <a href="#quiz" class="mn"><span class="mi"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
     <a href="#trust" class="mn"><span class="mi"><svg class="ic"><use href="#i-shield"/></svg></span><span class="th">ข้อมูลบริษัท</span><span class="en">Company details</span></a>
-    <a href="#partner" class="mn"><span class="mi"><svg class="ic"><use href="#i-handshake"/></svg></span><span class="th">พาร์ตเนอร์ PRTR</span><span class="en">Partner PRTR</span></a>
     <a href="#faq" class="mn"><span class="mi"><svg class="ic"><use href="#i-chat"/></svg></span><span class="th">คำถามที่พบบ่อย</span><span class="en">FAQ</span></a>
     <a href="#apply-section" class="btn btn-primary"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span><svg class="ic"><use href="#i-arrow-r"/></svg></a>
     <a href="https://lin.ee/6tdrDj0" target="_blank" rel="noopener" class="mn-line"><svg class="ic"><use href="#i-line"/></svg><span class="th">หรือคุยกับเราทาง LINE</span><span class="en">Or chat with us on LINE</span></a>
@@ -1151,13 +1122,11 @@ footer p{max-width:340px;line-height:1.7}
     <span><span class="th">ก่อตั้งโดย</span><span class="en">Founded by</span> <b>Maximilian Wieser</b><i></i></span>
     <span><span class="th">โรงพยาบาลพาร์ตเนอร์</span><span class="en">Partner hospitals</span> <b>5+</b><i></i></span>
     <span><span class="th">โรงเรียนสอนภาษาเยอรมันของเราเอง</span><span class="en">Our own German language school</span><i></i></span>
-    <span><span class="th">งานเอกสารในไทยโดย</span><span class="en">Paperwork in Thailand by</span> <b>PRTR</b> · <span class="th">บริษัทมหาชน</span><span class="en">Public company</span><i></i></span>
     <span class="dup"><b>Happycare Recruitment GmbH</b> · <span class="th">จดทะเบียนที่ Leoben ประเทศออสเตรีย</span><span class="en">Registered in Leoben, Austria</span><i></i></span>
     <span class="dup"><span class="th">สำนักงาน</span><span class="en">Offices</span> <b>ออสเตรีย</b> &amp; <b>กรุงเทพฯ</b><i></i></span>
     <span class="dup"><span class="th">ก่อตั้งโดย</span><span class="en">Founded by</span> <b>Maximilian Wieser</b><i></i></span>
     <span class="dup"><span class="th">โรงพยาบาลพาร์ตเนอร์</span><span class="en">Partner hospitals</span> <b>5+</b><i></i></span>
     <span class="dup"><span class="th">โรงเรียนสอนภาษาเยอรมันของเราเอง</span><span class="en">Our own German language school</span><i></i></span>
-    <span class="dup"><span class="th">งานเอกสารในไทยโดย</span><span class="en">Paperwork in Thailand by</span> <b>PRTR</b> · <span class="th">บริษัทมหาชน</span><span class="en">Public company</span><i></i></span>
   </div>
 </div>
 
@@ -1202,7 +1171,7 @@ footer p{max-width:340px;line-height:1.7}
           <div class="stop-card rv-l">
             <h3><span class="th">สมัครและทำความรู้จัก</span><span class="en">Apply and get to know us</span></h3>
             <p><span class="th">ส่งใบสมัครและเอกสาร เข้าสัมภาษณ์กับทีมของเราที่กรุงเทพฯ และรับคำแนะนำในขั้นตอนถัดไป</span><span class="en">Send your application and documents, interview with our team in Bangkok, and get guidance on the next steps</span></p>
-            <div class="stop-tags"><span><svg class="ic"><use href="#i-chat"/></svg><span class="th">ไม่มีค่าใช้จ่าย</span><span class="en">No cost</span></span><span><svg class="ic"><use href="#i-file"/></svg><span class="th">เอกสารโดย PRTR</span><span class="en">Documents by PRTR</span></span></div>
+            <div class="stop-tags"><span><svg class="ic"><use href="#i-chat"/></svg><span class="th">ไม่มีค่าใช้จ่าย</span><span class="en">No cost</span></span></div>
           </div>
           <div class="stop-mark" data-stop="1"><span class="n">01</span><svg class="ic"><use href="#i-file"/></svg></div>
           <div class="stop-photo rv-r"><picture><source type="image/webp" srcset="assets/real-class-wide.webp"><img loading="lazy" decoding="async" src="assets/real-class-wide.jpg" alt="ห้องเรียนของเราที่กรุงเทพฯ"></picture><span class="cap"><span class="th">พบทีมของเราที่กรุงเทพฯ</span><span class="en">Meet our team in Bangkok</span></span></div>
@@ -1314,7 +1283,7 @@ footer p{max-width:340px;line-height:1.7}
       </div>
       <div class="svc-list rv-stagger" id="svcList">
         <button type="button" class="svc" data-i="0"><span class="ico"><svg class="ic"><use href="#i-cap"/></svg></span><span><b><span class="th">โรงเรียนสอนภาษาเยอรมัน</span><span class="en">German language school</span></b><small><span class="th">A1 และ A2 เรียนออนไลน์ มีคลาสสดกลุ่มเล็ก 1–5 คนกับครูของเราเอง เน้นภาษาที่ใช้ในงานพยาบาล</span><span class="en">A1 and A2 are online, with small live sessions of 1 to 5 students with our own teachers, focused on the language used in nursing</span></small></span></button>
-        <button type="button" class="svc" data-i="1"><span class="ico"><svg class="ic"><use href="#i-id"/></svg></span><span><b><span class="th">วีซ่าและเอกสารทั้งหมด</span><span class="en">Visa and all documents</span></b><small><span class="th">ดำเนินการวีซ่า Red-White-Red Card และแปล/รับรองเอกสารให้ครบถ้วน งานเอกสารในไทยดูแลโดย PRTR พาร์ตเนอร์ของเรา</span><span class="en">We handle the Red-White-Red Card visa and the translation and certification of all documents. Paperwork in Thailand is handled by our partner PRTR.</span></small></span></button>
+        <button type="button" class="svc" data-i="1"><span class="ico"><svg class="ic"><use href="#i-id"/></svg></span><span><b><span class="th">วีซ่าและเอกสารทั้งหมด</span><span class="en">Visa and all documents</span></b><small><span class="th">ดำเนินการวีซ่า Red-White-Red Card และแปล/รับรองเอกสารให้ครบถ้วน</span><span class="en">We handle the Red-White-Red Card visa and the translation and certification of all documents.</span></small></span></button>
         <button type="button" class="svc" data-i="2"><span class="ico"><svg class="ic"><use href="#i-badge"/></svg></span><span><b><span class="th">รับรองวุฒิ (Nostrifikation)</span><span class="en">Degree recognition (Nostrifikation)</span></b><small><span class="th">ทีมเฉพาะทางดูแลกระบวนการรับรองวุฒิพยาบาลไทยให้เป็น RN ในออสเตรีย</span><span class="en">A specialist team handles the recognition of your Thai nursing degree so you can become an RN in Austria</span></small></span></button>
         <button type="button" class="svc" data-i="3"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span><span><b><span class="th">ที่พักและการย้าย</span><span class="en">Housing and relocation</span></b><small><span class="th">ช่วยประสานที่พักในช่วงเริ่มต้น และมีเจ้าหน้าที่รับที่สนามบินเมื่อคุณเดินทางถึง</span><span class="en">We help arrange housing for the start, and a staff member picks you up at the airport when you arrive</span></small></span></button>
         <button type="button" class="svc" data-i="4"><span class="ico"><svg class="ic"><use href="#i-heart-pulse"/></svg></span><span><b><span class="th">ประกันสุขภาพและสวัสดิการ</span><span class="en">Health insurance and benefits</span></b><small><span class="th">เมื่อเริ่มทำงาน คุณจะเข้าสู่ระบบประกันสุขภาพของออสเตรียโดยอัตโนมัติ</span><span class="en">Once you start working, you are automatically in the Austrian health insurance system</span></small></span></button>
@@ -1681,41 +1650,6 @@ footer p{max-width:340px;line-height:1.7}
   </div>
 </section>
 
-<!-- ============ PARTNER: PRTR ============ -->
-<section class="partner panel-night dots on-dark curve-top" id="partner">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-handshake"/></svg><span class="th">พาร์ตเนอร์ของเราในประเทศไทย</span><span class="en">Our partner in Thailand</span></span>
-      <h2 class="rv"><span class="th">งานเอกสารทั้งหมดในไทย ดูแลโดย <span class="nw">PRTR</span></span><span class="en">All paperwork in Thailand is handled by <span class="nw">PRTR</span></span></h2>
-      <p class="rv"><span class="th">บริษัทจัดหางานและบริหารทรัพยากรบุคคลชั้นนำของไทย ที่อยู่ในธุรกิจนี้มากว่า 30 ปี เป็นผู้ดูแลเอกสารของคุณในฝั่งประเทศไทย</span><span class="en">One of Thailand's leading recruitment and HR companies, in this business for more than 30 years, looks after your documents on the Thai side</span></p>
-    </div>
-    <div class="partner-grid">
-      <div class="partner-card rv-l">
-        <span class="pill"><span class="dot"></span><span class="th">พาร์ตเนอร์อย่างเป็นทางการ</span><span class="en">Official partner</span></span>
-        <img class="plogo" src="assets/partner-prtr.png" alt="PRTR Group" loading="lazy" decoding="async" width="579" height="128">
-        <p class="pline"><span class="th"><b>บริษัท พีอาร์ทีอาร์ กรุ๊ป จำกัด (มหาชน)</b> ก่อตั้งที่กรุงเทพฯ ในปี 2536 เป็นบริษัทจัดหางานและ HR ที่จดทะเบียนในตลาดหลักทรัพย์แห่งประเทศไทย (SET: PRTR) สำนักงานใหญ่ที่อาคารอิตัลไทย ถนนเพชรบุรีตัดใหม่</span><span class="en"><b>PRTR Group Public Company Limited</b>, founded in Bangkok in 1993, is a recruitment and HR company listed on the Stock Exchange of Thailand (SET: PRTR), with its head office in the Italthai Tower on New Petchburi Road</span></p>
-        <div class="partner-stats">
-          <div class="pstat"><b class="num">33<small>ปี</small></b><span class="th">ดำเนินธุรกิจในประเทศไทย ตั้งแต่ปี 2536</span><span class="en">In business in Thailand since 1993</span></div>
-          <div class="pstat"><b>SET</b><span class="th">บริษัทมหาชน จดทะเบียนในตลาดหลักทรัพย์ฯ ปี 2566</span><span class="en">Public company, listed on the stock exchange in 2023</span></div>
-          <div class="pstat"><b class="num">590<small>+</small></b><span class="th">ผู้เชี่ยวชาญด้านการจัดหางานและ HR</span><span class="en">Recruitment and HR specialists</span></div>
-          <div class="pstat"><b class="num">19,000<small>+</small></b><span class="th">พนักงานที่ PRTR ดูแลให้องค์กรทั่วไทย</span><span class="en">Staff PRTR manages for organisations across Thailand</span></div>
-        </div>
-        <a class="partner-link" href="https://www.prtr.com/th/" target="_blank" rel="noopener">prtr.com <svg class="ic"><use href="#i-arrow-r"/></svg></a>
-      </div>
-      <div class="partner-copy rv-r">
-        <h3 style="color:#fff;font-weight:700;font-size:clamp(20px,2.4vw,24px)"><span class="th">PRTR ทำอะไรให้คุณบ้าง</span><span class="en">What PRTR does for you</span></h3>
-        <p><span class="th">เมื่อคุณเข้าร่วมโครงการ ทีม PRTR ที่กรุงเทพฯ จะดูแลงานเอกสารทั้งหมดในฝั่งไทยให้คุณ คุณจึงได้พบและติดต่อทีมคนไทยที่ทำงานด้านนี้มาอย่างยาวนาน ไม่ใช่แค่บริษัทต่างชาติที่อยู่ไกล</span><span class="en">When you join the programme, the PRTR team in Bangkok handles all the paperwork on the Thai side for you. You meet and deal with a Thai team that has done this work for a long time, not just a foreign company far away.</span></p>
-        <div class="ptasks rv-stagger">
-          <div class="ptask"><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><span><b><span class="th">รวบรวมและตรวจสอบเอกสาร</span><span class="en">Collecting and checking documents</span></b><small><span class="th">ดูแลให้เอกสารการสมัครของคุณครบถ้วนและถูกต้องตั้งแต่ต้น</span><span class="en">Making sure your application documents are complete and correct from the start</span></small></span></div>
-          <div class="ptask"><span class="ico"><svg class="ic"><use href="#i-badge"/></svg></span><span><b><span class="th">เตรียมเอกสารสำหรับขั้นตอนถัดไป</span><span class="en">Preparing documents for the next steps</span></b><small><span class="th">เอกสารที่ต้องใช้ตลอดโครงการ จัดเตรียมอย่างเป็นระบบโดยทีมมืออาชีพ</span><span class="en">The documents needed throughout the programme, prepared systematically by a professional team</span></small></span></div>
-          <div class="ptask"><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><span><b><span class="th">ติดต่อได้จริงที่กรุงเทพฯ</span><span class="en">Reachable in person in Bangkok</span></b><small><span class="th">ทีมคนไทยที่คุณพบได้ด้วยตัวเอง ทำงานร่วมกับทีม HappyCare ทั้งในไทยและออสเตรีย</span><span class="en">A Thai team you can meet in person, working with the HappyCare team in Thailand and Austria</span></small></span></div>
-        </div>
-        <div class="partner-why rv"><svg class="ic"><use href="#i-shield"/></svg><span class="th">ทำไมเรื่องนี้ถึงสำคัญ: การมีบริษัทมหาชนของไทยที่อยู่ในธุรกิจจัดหางานมากว่า 30 ปี ดูแลเอกสารของคุณ หมายความว่าทุกขั้นตอนในฝั่งไทยตรวจสอบได้ และคุณไม่ต้องจัดการกับงานเอกสารเพียงลำพัง</span><span class="en">Why this matters: having a Thai public company with more than 30 years in recruitment look after your documents means every step on the Thai side can be verified, and you do not have to deal with the paperwork alone.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="faq panel-cream-2 curve-top-cream" id="faq" style="background:var(--cream-2)">
   <div class="wrap">
@@ -1865,7 +1799,6 @@ footer p{max-width:340px;line-height:1.7}
         <a href="#opportunity"><span class="th">สิ่งที่คุณจะได้รับ</span><span class="en">What you get</span></a>
         <a href="#about"><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
         <a href="#quiz"><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
-        <a href="#partner"><span class="th">พาร์ตเนอร์ PRTR</span><span class="en">Partner PRTR</span></a>
         <a href="#faq"><span class="th">คำถามที่พบบ่อย</span><span class="en">FAQ</span></a>
         <a href="#apply-section"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></a>
       </div>
