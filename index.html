@@ -546,6 +546,12 @@ html.js .rv,html.js .rv-l,html.js .rv-r,html.js .rv-s,html.js .rv-stagger>*{opac
 .req-sub{font-size:13px;color:var(--ink-3);margin:-6px 0 12px}
 .req-sub b{color:var(--emerald)}
 .req-list{list-style:none;display:grid;gap:9px}
+.req-more{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--lime-soft);color:var(--forest);font-weight:600;font-size:14.5px;line-height:1.4;transition:background .2s,transform .2s var(--ease)}
+.req-more:hover{background:rgba(201,229,78,.32);transform:translateY(-2px)}
+.req-more .ic{width:19px;height:19px;color:var(--emerald)}
+.req-more .ar{margin-left:auto;transition:transform .25s var(--ease)}
+.req-more:hover .ar{transform:translateX(4px)}
+.answer a{color:var(--emerald);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .req-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);line-height:1.55}
 .req-list .ck{width:24px;height:24px;border-radius:50%;background:var(--lime-soft);display:grid;place-items:center;flex-shrink:0;margin-top:2px;color:var(--emerald)}
 .req-list .ck .ic{width:13px;height:13px;stroke-width:2.8}
@@ -1066,6 +1072,7 @@ footer p{max-width:340px;line-height:1.7}
       <a href="#study"><span class="th">เวลาเรียน</span><span class="en">Study time</span></a>
       <a href="#about"><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
       <a href="#faq"><span class="th">คำถาม</span><span class="en">FAQ</span></a>
+      <a href="documents/"><span class="th">เอกสาร</span><span class="en">Documents</span></a>
     </nav>
     <div class="nav-right">
       <a href="#apply-section" class="nav-cta"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></a>
@@ -1081,6 +1088,7 @@ footer p{max-width:340px;line-height:1.7}
     <a href="#quiz" class="mn"><span class="mi"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
     <a href="#trust" class="mn"><span class="mi"><svg class="ic"><use href="#i-shield"/></svg></span><span class="th">ข้อมูลบริษัท</span><span class="en">Company details</span></a>
     <a href="#faq" class="mn"><span class="mi"><svg class="ic"><use href="#i-chat"/></svg></span><span class="th">คำถามที่พบบ่อย</span><span class="en">FAQ</span></a>
+    <a href="documents/" class="mn"><span class="mi"><svg class="ic"><use href="#i-file"/></svg></span><span class="th">เอกสารที่ต้องเตรียม</span><span class="en">Document checklist</span></a>
     <a href="#apply-section" class="btn btn-primary"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span><svg class="ic"><use href="#i-arrow-r"/></svg></a>
     <a href="https://lin.ee/6tdrDj0" target="_blank" rel="noopener" class="mn-line"><svg class="ic"><use href="#i-line"/></svg><span class="th">หรือคุยกับเราทาง LINE</span><span class="en">Or chat with us on LINE</span></a>
   </div>
@@ -1563,6 +1571,7 @@ footer p{max-width:340px;line-height:1.7}
               <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span class="th"><b>เอกสารมหาวิทยาลัย:</b> วุฒิปริญญาตรีพยาบาล, Transcript, หลักสูตรฉบับเต็ม (Full Curriculum), บทคัดย่อหรือวิทยานิพนธ์จบการศึกษา (Abstract / Final Thesis)</span><span class="en"><b>University documents:</b> Bachelor&#39;s degree, transcripts, full curriculum, abstract or final thesis</span></li>
               <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><span class="th"><b>เอกสารส่วนตัว:</b> พาสปอร์ต, สูติบัตร, บัตรประชาชน, ใบ RN, รูปถ่าย, CV <small>(เราไม่ขอทะเบียนบ้าน แต่คุณต้องใช้ทะเบียนบ้านตอนขอใบรับรองความประพฤติ หรือ Police Clearance)</small></span><span class="en"><b>Personal documents:</b> passport, birth certificate, ID card, RN licence, photo, CV <small>(we do not ask for your house registration, but you need it to apply for the police clearance certificate)</small></span></li>
             </ul>
+            <a class="req-more" href="documents/"><svg class="ic"><use href="#i-file"/></svg><span class="th">เช็กลิสต์เอกสารฉบับเต็ม <span class="nw">พร้อมคำอธิบาย</span> <span class="nw">และ PDF</span></span><span class="en">Full document checklist with explanations and PDF</span><svg class="ic ar"><use href="#i-arrow-r"/></svg></a>
           </div>
           <div class="honest" id="honest">
             <h4><svg class="ic"><use href="#i-shield"/></svg><span class="th">ความจริงที่เราบอกคุณตรง ๆ</span><span class="en">What we tell you straight</span></h4>
@@ -1823,6 +1832,7 @@ footer p{max-width:340px;line-height:1.7}
         <a href="#about"><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
         <a href="#quiz"><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
         <a href="#faq"><span class="th">คำถามที่พบบ่อย</span><span class="en">FAQ</span></a>
+        <a href="documents/"><span class="th">เอกสารที่ต้องเตรียม</span><span class="en">Document checklist</span></a>
         <a href="#apply-section"><span class="th">สอบถาม / ติดต่อกลับ</span><span class="en">Ask us</span></a>
         <a href="apply/"><span class="th">ใบสมัครฉบับเต็ม</span><span class="en">Full application</span></a>
       </div>
@@ -2252,7 +2262,7 @@ var FAQ = [
     {q:{th:'เป็นผู้ช่วยพยาบาล (PN) หรือผู้ดูแลผู้สูงอายุ สมัครได้ไหม?',en:'I’m a nurse assistant / practical nurse (PN) or a caregiver. Can I apply?'},a:{th:'ขออภัย โครงการนี้รับเฉพาะพยาบาลวิชาชีพที่จบปริญญาตรี พยาบาลศาสตรบัณฑิต (4 ปี) และมีใบ RN เท่านั้น เราไม่สามารถรับผู้ช่วยพยาบาล ผู้ช่วยเหลือคนไข้ หรือผู้ดูแลได้ (ในออสเตรียคุณจะ "เริ่ม" ทำงานในตำแหน่ง NA แต่การจะเข้าร่วมได้ต้องมีวุฒิปริญญาตรีพยาบาลก่อน)',en:'We’re sorry, but no. This program is only for registered nurses with a 4-year Bachelor of Nursing degree and an RN license. We cannot accept nurse assistants, care aides, or caregivers. (In Austria you *start* working as an NA, but a Bachelor of Nursing is required to join in the first place.)'}},
     {q:{th:'หากมีประสบการณ์ทำงานน้อย สมัครได้ไหม?',en:'Can I apply with limited nursing experience?'},a:{th:'สมัครได้ ขอเพียงมีวุฒิปริญญาตรีพยาบาลและใบ RN ตามเงื่อนไข ประสบการณ์อาจเป็นปัจจัยประกอบในการพิจารณาคัดเลือก',en:'Yes. You need a Bachelor’s degree and a valid RN license; work experience may be considered as part of selection.'}},
     {q:{th:'ใบอนุญาตประกอบวิชาชีพ (RN License) ต้องยังไม่หมดอายุใช่ไหม?',en:'Does my RN license need to be valid?'},a:{th:'ใช่ ผู้สมัครต้องมีใบอนุญาตที่ถูกต้องและใช้งานได้ตามข้อกำหนดของโครงการ',en:'Yes. You must hold a valid RN license that meets the program requirements.'}},
-    {q:{th:'เอกสารที่ต้องยื่นมีอะไรบ้าง?',en:'What documents are required to apply?'},a:{th:'เอกสารมหาวิทยาลัย: วุฒิปริญญาตรีพยาบาล, Transcript, หลักสูตรฉบับเต็ม (Full Curriculum), บทคัดย่อหรือวิทยานิพนธ์จบการศึกษา (Abstract / Final Thesis) เอกสารส่วนตัว: พาสปอร์ต, สูติบัตร, บัตรประชาชน, ใบ RN, รูปถ่าย และ CV เราไม่ขอทะเบียนบ้าน แต่คุณต้องใช้ทะเบียนบ้านตอนขอใบรับรองความประพฤติ (Police Clearance)',en:'University documents: Bachelor’s degree, transcripts, full curriculum, abstract or final thesis. Personal documents: passport, birth certificate, ID card, RN license, photos, and CV. We do not ask for your house registration, but you need it to apply for the police clearance certificate.'}},
+    {q:{th:'เอกสารที่ต้องยื่นมีอะไรบ้าง?',en:'What documents are required to apply?'},a:{th:'เอกสารมหาวิทยาลัย: วุฒิปริญญาตรีพยาบาล, Transcript, หลักสูตรฉบับเต็ม (Full Curriculum), บทคัดย่อหรือวิทยานิพนธ์จบการศึกษา (Abstract / Final Thesis) เอกสารส่วนตัว: พาสปอร์ต, สูติบัตร, บัตรประชาชน, ใบ RN, รูปถ่าย และ CV เราไม่ขอทะเบียนบ้าน แต่คุณต้องใช้ทะเบียนบ้านตอนขอใบรับรองความประพฤติ (Police Clearance) <a href="documents/">ดูเช็กลิสต์เอกสารฉบับเต็ม</a>',en:'University documents: Bachelor’s degree, transcripts, full curriculum, abstract or final thesis. Personal documents: passport, birth certificate, ID card, RN license, photos, and CV. We do not ask for your house registration, but you need it to apply for the police clearance certificate. <a href="documents/">See the full document checklist</a>'}},
     {q:{th:'หากพูดภาษาอังกฤษไม่ได้ สมัครได้ไหม?',en:'Can I apply if I can’t speak English?'},a:{th:'สมัครได้ ภาษาอังกฤษช่วยให้เรียนเยอรมันง่ายขึ้น แต่ไม่ใช่เงื่อนไข หากยังไม่มีพื้นฐาน ครูของเราจะประเมินก่อน คุณอาจได้เรียนหลักสูตรเตรียมความพร้อมสั้น ๆ และเริ่มบทเรียน A1 ด้วยตนเองได้ทันที',en:'Yes. English makes learning German easier, but it is not a condition. If you have no English yet, our teacher assesses you first. You may take a short preparatory course, and you can start the A1 lessons on your own right away.'}},
     {q:{th:'ขั้นตอนการเข้าร่วมโครงการมีอะไรบ้าง?',en:'What are the steps to join?'},a:{th:'สมัคร → ส่งเอกสาร → สัมภาษณ์ → เรียนภาษาเยอรมัน → สอบตามระดับ → สัมภาษณ์กับโรงพยาบาลพาร์ตเนอร์ → ดำเนินการวีซ่า → เดินทางไปออสเตรีย',en:'Apply → submit documents → interview → German training → language exams → partner-hospital interview → visa → travel to Austria.'}},
     {q:{th:'เรียนภาษาเยอรมันเองแล้วนำผล B1 มายื่นได้ไหม?',en:'Can I study German myself and submit a B1 certificate?'},a:{th:'ได้ หากเป็นผลสอบจากสถาบันที่ได้รับการยอมรับ',en:'Yes, if the certificate is from a recognized institution.'}},
