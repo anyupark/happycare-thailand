@@ -610,6 +610,17 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .cta-contacts .ci svg{width:22px;height:22px}
 .cta-contacts .ci.line{background:#06C755;color:#fff}
 .cta-contacts a small{display:block;font-size:12px;color:rgba(255,255,255,.65)}
+.cta-full{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 16px 16px 14px;border-radius:20px;background:rgba(201,229,78,.12);border:1.5px solid rgba(201,229,78,.55);color:#fff;transition:background .25s,transform .25s var(--ease)}
+.cta-full:hover{background:rgba(201,229,78,.2);transform:translateX(6px)}
+.cta-full .cf-ic{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--forest);display:grid;place-items:center;flex-shrink:0}
+.cta-full .cf-ic svg{width:22px;height:22px}
+.cta-full .cf-txt{flex:1;line-height:1.45}
+.cta-full b{display:block;font-size:16px;color:var(--lime)}
+.cta-full small{display:block;font-size:12.5px;color:rgba(255,255,255,.78)}
+.cta-full .cf-go svg{width:20px;height:20px;color:var(--lime)}
+.fs-next{margin-top:22px;padding:18px;border-radius:20px;background:var(--cream-2)}
+.fs-next p{font-size:14px!important;margin-bottom:14px!important}
+.fs-next .btn{width:100%}
 .lead-form{background:#fff;border-radius:28px;padding:clamp(24px,3vw,34px);box-shadow:0 40px 90px rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.5);position:relative}
 .lead-form h3{font-weight:700;font-size:clamp(20px,2.4vw,23px);color:var(--forest);margin-bottom:4px}
 .lead-form .lf-sub{font-size:14px;color:var(--ink-2);margin-bottom:18px;line-height:1.5}
@@ -1684,10 +1695,16 @@ footer p{max-width:340px;line-height:1.7}
         <a href="https://www.instagram.com/HappyCare_TH" target="_blank" rel="noopener"><span class="ci"><svg class="ic"><use href="#i-ig"/></svg></span><span>@HappyCare_TH<small><span class="th">ติดตามเรื่องราวของเราบน Instagram</span><span class="en">Follow our story on Instagram</span></small></span></a>
         <a href="mailto:support@happycare-recruitment.at"><span class="ci"><svg class="ic"><use href="#i-mail"/></svg></span><span>support@happycare-recruitment.at<small><span class="th">อีเมลหาทีมงาน</span><span class="en">Email the team</span></small></span></a>
       </div>
+      <a class="cta-full rv" href="apply/">
+        <span class="cf-ic"><svg class="ic"><use href="#i-file"/></svg></span>
+        <span class="cf-txt"><b><span class="th">พร้อมนัดสัมภาษณ์แล้ว?</span><span class="en">Ready for the interview?</span></b>
+          <small><span class="th">กรอกใบสมัครฉบับเต็ม ประมาณ 8 นาที บันทึกอัตโนมัติ</span><span class="en">Fill in the full application, about 8 minutes, saved as you go</span></small></span>
+        <span class="cf-go"><svg class="ic"><use href="#i-arrow-r"/></svg></span>
+      </a>
     </div>
     <div class="cta-form-wrap rv-r">
       <form class="lead-form" id="leadForm" novalidate>
-        <h3><span class="th">ส่งใบสมัคร / สอบถาม</span><span class="en">Apply / ask a question</span></h3>
+        <h3><span class="th">สอบถาม / ให้เราติดต่อกลับ</span><span class="en">Ask a question / get a call back</span></h3>
         <p class="lf-sub"><span class="th">ใช้เวลาไม่ถึง 1 นาที เราจะติดต่อกลับโดยเร็วที่สุด</span><span class="en">Takes less than 1 minute. We will get back to you as soon as possible.</span></p>
         <input type="hidden" name="access_key" value="1cb11c2c-7d15-42a0-be6b-26c4143f6196">
         <input type="hidden" name="subject" value="HappyCare Thailand – ใบสมัคร/สอบถามพยาบาล">
@@ -1751,7 +1768,7 @@ footer p{max-width:340px;line-height:1.7}
             <span class="th">ไม่เป็นไร คุณยังสมัครได้ ครูของเราจะประเมินก่อน คุณอาจได้เรียนหลักสูตรเตรียมความพร้อมสั้น ๆ และเริ่มบทเรียน A1 ด้วยตนเองได้ทันที 🌿</span><span class="en">No problem, you can still apply. Our teacher assesses you first. You may take a short preparatory course, and you can start the A1 lessons on your own right away 🌿</span>
           </div>
         </div>
-        <div class="fstep"><i>3</i><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></div>
+        <div class="fstep"><i>3</i><span class="th">ส่งข้อมูล</span><span class="en">Send</span></div>
         <div class="field">
           <label><span class="th">ข้อความ (ถ้ามี)</span><span class="en">Message (optional)</span></label>
           <textarea name="ข้อความ" data-th="มีอะไรอยากถามเราไหม?" data-en="Anything you would like to ask us?" placeholder="มีอะไรอยากถามเราไหม?"></textarea>
@@ -1761,7 +1778,7 @@ footer p{max-width:340px;line-height:1.7}
           <label for="lf-consent"><span class="th">ฉันยินยอมให้ HappyCare ใช้ข้อมูลนี้เพื่อติดต่อกลับ รายละเอียดใน<button type="button" class="link-btn" data-modal-open="privacy">นโยบายความเป็นส่วนตัว</button></span><span class="en">I agree that HappyCare may use this information to contact me. Details in the <button type="button" class="link-btn" data-modal-open="privacy">privacy policy</button></span></label>
         </div>
         <div class="lf-error" id="lfError"></div>
-        <button type="submit" class="btn btn-primary" id="lfSubmit"><span class="lf-btn-label"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></span><svg class="ic"><use href="#i-arrow-r"/></svg></button>
+        <button type="submit" class="btn btn-primary" id="lfSubmit"><span class="lf-btn-label"><span class="th">ส่งข้อมูล</span><span class="en">Send</span></span><svg class="ic"><use href="#i-arrow-r"/></svg></button>
         <p class="lf-fineprint"><span class="th">ข้อมูลของคุณถูกส่งอย่างปลอดภัยถึงทีมงานของเราเท่านั้น</span><span class="en">Your information is sent securely and only to our team</span></p>
       </form>
       <div class="form-success" id="leadSuccess" hidden>
@@ -1769,6 +1786,10 @@ footer p{max-width:340px;line-height:1.7}
         <div class="fs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3><span class="th">ขอบคุณค่ะ! 🌿</span><span class="en">Thank you! 🌿</span></h3>
         <p><span class="th">เราได้รับข้อมูลของคุณแล้ว ทีมงานจะติดต่อกลับโดยเร็วที่สุด</span><span class="en">We have received your details. The team will get back to you as soon as possible.</span></p>
+        <div class="fs-next">
+          <p><span class="th">พร้อมแล้วใช่ไหม? กรอกใบสมัครฉบับเต็มเพื่อนัดสัมภาษณ์ได้เลย ชื่อและเบอร์ของคุณถูกกรอกไว้ให้แล้ว</span><span class="en">Ready? Fill in the full application to book your interview. Your name and phone are already filled in.</span></p>
+          <a class="btn btn-lime" href="apply/" id="toFullApply"><span class="th">กรอกใบสมัครฉบับเต็ม</span><span class="en">Full application</span><svg class="ic"><use href="#i-arrow-r"/></svg></a>
+        </div>
         <div class="fs-line">
           <p class="fs-line-label"><span class="th">ขั้นตอนต่อไป: เพิ่มเพื่อนใน LINE เพื่อให้เราติดต่อกลับได้เร็วขึ้น</span><span class="en">Next step: add us on LINE so we can reach you faster</span></p>
           <a href="https://lin.ee/6tdrDj0" target="_blank" rel="noopener" class="line-btn-official" aria-label="เพิ่มเพื่อนใน LINE">
@@ -1802,7 +1823,8 @@ footer p{max-width:340px;line-height:1.7}
         <a href="#about"><span class="th">ทีมของเรา</span><span class="en">Our team</span></a>
         <a href="#quiz"><span class="th">เช็กคุณสมบัติ</span><span class="en">Check eligibility</span></a>
         <a href="#faq"><span class="th">คำถามที่พบบ่อย</span><span class="en">FAQ</span></a>
-        <a href="#apply-section"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span></a>
+        <a href="#apply-section"><span class="th">สอบถาม / ติดต่อกลับ</span><span class="en">Ask us</span></a>
+        <a href="apply/"><span class="th">ใบสมัครฉบับเต็ม</span><span class="en">Full application</span></a>
       </div>
       <div class="foot-col">
         <h4><span class="th">ติดต่อเรา</span><span class="en">Contact us</span></h4>
@@ -1899,9 +1921,11 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
     <div class="modal-body">
       <h4><span class="th">ผู้ควบคุมข้อมูล</span><span class="en">Data controller</span></h4>
       <address><strong>Happycare Recruitment GmbH</strong><br>Kaltenbrunnerstrasse 2, 8700 Leoben, <span class="th">ออสเตรีย</span><span class="en">Austria</span><br><a href="mailto:support@happycare-recruitment.at">support@happycare-recruitment.at</a></address>
-      <h4><span class="th">แบบฟอร์มติดต่อ</span><span class="en">Contact form</span></h4>
-      <p><span class="th">ข้อมูลที่คุณกรอกในแบบฟอร์ม (ชื่อ, เบอร์โทรศัพท์, LINE, อีเมล และข้อความ) จะถูกส่งอย่างปลอดภัยผ่านผู้ให้บริการ Web3Forms ไปยังกล่องอีเมลของเรา เพื่อใช้ในการติดต่อกลับและดำเนินการสมัครเท่านั้น เราจะไม่นำไปขาย และจะไม่เปิดเผยต่อบุคคลภายนอก ยกเว้นกรณีที่อธิบายไว้ในหัวข้อ X (Twitter) ด้านล่าง ซึ่งเกิดขึ้นเฉพาะเมื่อคุณให้ความยินยอมเท่านั้น</span><span class="en">The information you enter in the form (name, phone number, LINE, email and message) is sent securely through the provider Web3Forms to our email inbox, and is used only to contact you and process your application. We do not sell it and do not disclose it to third parties, except as described in the section on X (Twitter) below, which only happens with your consent.</span>
+      <h4><span class="th">แบบฟอร์มติดต่อและใบสมัคร</span><span class="en">Contact form and application form</span></h4>
+      <p><span class="th">ข้อมูลที่คุณกรอกในแบบฟอร์มติดต่อ (ชื่อ, เบอร์โทรศัพท์, LINE, อีเมล และข้อความ) และในใบสมัครฉบับเต็ม (เช่น วันเกิด ที่อยู่ การศึกษา ประสบการณ์ทำงาน ภาษา และวันที่สะดวกเริ่มโครงการ) จะถูกส่งอย่างปลอดภัยผ่านผู้ให้บริการ Web3Forms ไปยังกล่องอีเมลของเรา เพื่อใช้ในการติดต่อกลับและพิจารณาใบสมัครเท่านั้น เราจะไม่นำไปขาย และจะไม่เปิดเผยต่อบุคคลภายนอก ยกเว้นกรณีที่อธิบายไว้ในหัวข้อ X (Twitter) ด้านล่าง ซึ่งเกิดขึ้นเฉพาะเมื่อคุณให้ความยินยอมเท่านั้น</span><span class="en">The information you enter in the contact form (name, phone number, LINE, email and message) and in the full application form (for example date of birth, address, education, work experience, languages and when you can start) is sent securely through the provider Web3Forms to our email inbox, and is used only to contact you and consider your application. We do not sell it and do not disclose it to third parties, except as described in the section on X (Twitter) below, which only happens with your consent.</span>
          </p>
+      <p><span class="th">คำถามบางข้อในใบสมัครไม่บังคับ เช่น สถานภาพสมรส บุตร ศาสนา และงานอดิเรก คุณเลือกตอบหรือไม่ตอบก็ได้ ข้อมูลศาสนาเป็นข้อมูลส่วนบุคคลประเภทพิเศษ หากคุณเลือกตอบ ถือเป็นความยินยอมโดยชัดแจ้งของคุณ (มาตรา 9(2)(a) GDPR และมาตรา 26 พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล) และคุณถอนความยินยอมได้ทุกเมื่อทางอีเมลด้านบน</span><span class="en">Some questions in the application are optional, such as marital status, children, religion and hobbies. You can answer them or leave them out. Religion is a special category of personal data: if you choose to answer, this counts as your explicit consent (Art. 9(2)(a) GDPR and Section 26 of the Thai PDPA), and you can withdraw it at any time by email to the address above.</span></p>
+      <p><span class="th">ระหว่างกรอกใบสมัคร คำตอบของคุณจะถูกบันทึกไว้เฉพาะบนอุปกรณ์ของคุณ (ในเบราว์เซอร์) เพื่อให้กลับมากรอกต่อได้ และจะไม่ถูกส่งไปที่ใดจนกว่าคุณจะกดส่ง ข้อมูลนี้จะถูกลบเมื่อส่งใบสมัครสำเร็จ เมื่อกด &ldquo;เริ่มใหม่&rdquo; หรือโดยอัตโนมัติหลัง 14 วัน</span><span class="en">While you fill in the application, your answers are saved only on your device (in the browser) so you can continue later, and they are not sent anywhere until you press send. They are deleted when the application has been sent, when you press &ldquo;Start over&rdquo;, or automatically after 14 days.</span></p>
       <h4><span class="th">ฟอนต์</span><span class="en">Fonts</span></h4>
       <p><span class="th">ฟอนต์ทั้งหมดบนเว็บไซต์นี้ถูกโหลดจากเซิร์ฟเวอร์ของเราเอง ไม่ได้โหลดจาก Google Fonts จึงไม่มีการส่งข้อมูลของคุณไปยังผู้ให้บริการภายนอกเพื่อการแสดงผลตัวอักษร</span><span class="en">All fonts on this website are loaded from our own server, not from Google Fonts, so no data about you is sent to an outside provider to display text.</span>
          </p>
@@ -1916,7 +1940,7 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
       <h4><span class="th">สิทธิของคุณ</span><span class="en">Your rights</span></h4>
       <p><span class="th">คุณมีสิทธิเข้าถึง แก้ไข ลบ และคัดค้านการใช้ข้อมูลของคุณได้ตาม GDPR โดยติดต่อเราทางอีเมลด้านบน หน่วยงานกำกับดูแล: Österreichische Datenschutzbehörde, Wien (dsb.gv.at)</span><span class="en">You have the right to access, correct, delete and object to the use of your data under the GDPR by emailing us at the address above. Supervisory authority: Österreichische Datenschutzbehörde, Vienna (dsb.gv.at)</span>
          </p>
-      <p class="policy-updated"><span class="th">ปรับปรุงล่าสุด: 6 ตุลาคม 2026</span><span class="en">Last updated: 6 October 2026</span></p>
+      <p class="policy-updated"><span class="th">ปรับปรุงล่าสุด: 19 ธันวาคม 2026</span><span class="en">Last updated: 19 December 2026</span></p>
     </div>
   </div>
 </div>
@@ -2642,6 +2666,7 @@ var FAQ = [
     .then(function(r){
       if(r.ok && r.data && r.data.success){ form.hidden=true; success.hidden=false; success.scrollIntoView({behavior:'smooth',block:'center'});
         track('generate_lead', {form_name:'th_application'});
+        try{ sessionStorage.setItem('hc_apply_prefill', JSON.stringify({name:payload['ชื่อ']||'', phone:payload['เบอร์โทรศัพท์']||'', email:payload['อีเมล']||'', line:payload['LINE_ID']||''})); }catch(e){}
         // Meta restricts 'Lead' on this pixel (suppressed client-side) -> SubmitApplication is the conversion; Lead kept in case the restriction is lifted
         if(window.fbq){ try{ fbq('track','SubmitApplication'); fbq('track','Lead'); }catch(e){} }
         // window.twq only exists after marketing consent, so the server-side copy is consent-gated too
@@ -2653,7 +2678,7 @@ var FAQ = [
       else { throw new Error('fail'); }
     })
     .catch(function(){
-      submitBtn.disabled=false; if(label) label.textContent=prev||'ส่งใบสมัคร';
+      submitBtn.disabled=false; if(label) label.textContent=prev||'ส่งข้อมูล';
       showError('ส่งไม่สำเร็จ กรุณาลองใหม่ หรือติดต่อเราที่ <a href="mailto:support@happycare-recruitment.at">support@happycare-recruitment.at</a>','Sending failed. Please try again or email us at <a href="mailto:support@happycare-recruitment.at">support@happycare-recruitment.at</a>.');
     });
   });
