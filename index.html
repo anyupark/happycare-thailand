@@ -756,89 +756,309 @@ details .answer{padding:0 22px 20px;font-size:15px;color:var(--ink-2);line-heigh
 .lv.goal b{background:var(--lime);border-color:var(--lime);color:var(--forest)}
 .school-note a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
-/* 2027 timeline (study section): group cards, year chart, steps, day bars, checkpoints */
-.tl-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.tl-g{border-radius:22px;padding:22px 24px;background:rgba(65,169,154,.14);border:1px solid rgba(107,193,179,.5)}
-.tl-g .k{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-teal)}
-.tl-g .d{font-family:var(--head);font-weight:800;font-size:clamp(28px,3.6vw,38px);color:#fff;line-height:1.2;margin-top:2px}
-.tl-g .tm{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:#fff;font-weight:500;line-height:1.4}
-.tl-g .tm .ic{color:var(--lime);width:17px;height:17px}
-.tl-g .n{font-size:13.5px;color:rgba(255,255,255,.72);margin-top:6px;line-height:1.5}
-.yr{margin-top:20px;display:grid;gap:4px}
+/* 2027 timeline v2 (study section): phases, boarding passes, year chart, course-test explainer, month road, study day, hours vs Goethe */
+.blk-h{margin:72px 0 20px;display:flex;flex-direction:column;gap:4px}
+.blk-h .k{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft-teal)}
+.blk-h h3{font-size:clamp(24px,2.9vw,32px);font-weight:800;line-height:1.3;color:#fff}
+.blk-h h3 .hl{color:var(--lime)}
+.blk-h p{font-size:15px;color:rgba(255,255,255,.74);line-height:1.6;font-weight:300;margin-top:2px}
+
+/* A · three phases */
+.ph3{display:grid;grid-template-columns:1fr 34px 1.18fr 34px .92fr;align-items:stretch;margin-top:10px}
+.ph{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:4px}
+.ph::after{content:attr(data-n);position:absolute;right:14px;bottom:-34px;font-family:var(--head);font-weight:800;font-size:150px;line-height:1;opacity:.14;z-index:-1;pointer-events:none}
+.ph.on{background:linear-gradient(155deg,#52B7A8 0%,#2E8B7E 100%);color:#fff}
+.ph.cl{background:linear-gradient(155deg,#DCEF66 0%,#B8D83E 100%);color:var(--forest)}
+.ph.go{background:linear-gradient(155deg,#FFFFFF 0%,#EDEFE6 100%);color:var(--forest)}
+.ph-top{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.ph-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.22);flex-shrink:0}
+.ph.cl .ph-ic,.ph.go .ph-ic{background:var(--forest);color:var(--lime)}
+.ph-ic .ic{width:23px;height:23px}
+.ph-k{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.78}
+.ph h3{font-size:clamp(22px,2.3vw,27px);font-weight:800;line-height:1.25;color:inherit}
+.ph-when{font-family:var(--head);font-weight:600;font-size:16px;opacity:.88}
+.ph-facts{list-style:none;display:grid;gap:8px;margin:12px 0 0;padding:0}
+.ph-facts li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;line-height:1.4}
+.ph-facts .ic{width:17px;height:17px;flex-shrink:0;opacity:.85}
+.ph-lv{display:flex;gap:6px;margin-top:auto;padding-top:18px}
+.ph-lv span{font-family:var(--head);font-weight:800;font-size:15px;line-height:1.5;border-radius:10px;padding:2px 11px;background:rgba(255,255,255,.22)}
+.ph.cl .ph-lv span,.ph.go .ph-lv span{background:rgba(6,81,63,.12)}
+.ph-arrow{display:grid;place-items:center;color:var(--lime)}
+.ph-arrow .ic{width:22px;height:22px;stroke-width:2.6}
+
+/* B · boarding passes: one per start group, merging into one group */
+.tks{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tk-w{filter:drop-shadow(0 18px 26px rgba(0,0,0,.34))}
+.tk{--stub:150px;--notch:radial-gradient(circle 13px at calc(100% - var(--stub)) 0,#0000 96%,#000 100%) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - var(--stub)) 100%,#0000 96%,#000 100%) bottom/100% 51% no-repeat;
+  display:grid;grid-template-columns:1fr var(--stub);border-radius:22px;background:var(--cream);color:var(--forest);-webkit-mask:var(--notch);mask:var(--notch)}
+.tk-main{padding:20px 22px 20px 24px;min-width:0}
+.tk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tk-brand{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:rgba(6,81,63,.5)}
+.tk-tag{font-size:12px;font-weight:600;background:var(--forest);color:#fff;border-radius:20px;padding:3px 11px;line-height:1.4}
+.tk-lab{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:rgba(6,81,63,.58);margin-top:14px}
+.tk-date{font-family:var(--head);font-weight:800;font-size:clamp(30px,3.3vw,40px);line-height:1.1}
+.tk-sub{font-size:13px;color:rgba(6,81,63,.72);margin-top:4px;line-height:1.45}
+.tk-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(6,81,63,.12)}
+.tk-route b{display:block;font-family:var(--head);font-weight:800;font-size:26px;line-height:1}
+.tk-route small{display:block;font-size:11.5px;color:rgba(6,81,63,.62);margin-top:4px;white-space:nowrap}
+.tk-route .r{text-align:right}
+.tk-line{position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(6,81,63,.32) 0 6px,transparent 6px 11px)}
+.tk-line .ic{position:absolute;left:50%;top:50%;width:30px;height:30px;padding:5px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--cream);color:var(--forest);transform:rotate(45deg)}
+.tk-stub{background:var(--lime);border-left:2px dashed rgba(6,81,63,.3);padding:18px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.tk-stub .tk-lab{margin-top:0;color:rgba(6,81,63,.7)}
+.tk-time{font-family:var(--head);font-weight:800;font-size:31px;line-height:1.05;display:flex;flex-direction:column;align-items:center;margin:6px 0 8px}
+.tk-time small{font-family:var(--body);font-size:11px;font-weight:500;opacity:.68;margin:2px 0}
+.tk-days{font-size:12px;font-weight:600;line-height:1.35}
+.tk-merge{height:46px}
+.tk-merge svg{display:block;width:100%;height:100%;overflow:visible}
+.tk-merge path{fill:none;stroke:var(--soft-teal);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.tk-join{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 auto;padding:10px 22px 10px 10px;border-radius:40px;background:rgba(201,229,78,.12);border:1px solid rgba(201,229,78,.45)}
+.tk-join .ic-c{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;flex-shrink:0}
+.tk-join .ic-c .ic{width:19px;height:19px}
+.tk-join p{font-size:14.5px;color:rgba(255,255,255,.84);line-height:1.5}
+.tk-join b{color:#fff;font-weight:600}
+
+/* C · year chart */
+.yr-card{padding:28px 28px 24px}
+.yr{display:grid;gap:6px}
 .yr-col{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
 .yr-lab b{display:block;font-family:var(--head);font-weight:700;font-size:14.5px;color:#fff;line-height:1.3}
-.yr-lab small{display:block;font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.35}
-.yr-track{position:relative;height:46px;border-radius:10px;background:rgba(0,0,0,.22)}
+.yr-lab small{display:block;font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.35}
+.yr-track{position:relative;height:56px;border-radius:12px;background:rgba(0,0,0,.22)}
 .yr-scale .yr-track{height:20px;background:none}
-.yr-m{position:absolute;top:0;left:calc(var(--a) / var(--days) * 100%);padding-left:4px;font-size:11px;font-weight:500;color:rgba(255,255,255,.6);white-space:nowrap;line-height:20px}
+.yr-phase .yr-track{height:28px;background:none}
+.yr-p{position:absolute;top:0;left:calc(var(--a) / var(--days) * 100%);width:calc((var(--b) - var(--a)) / var(--days) * 100% - 4px);border-top:3px solid currentColor;padding:5px 0 0 4px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;line-height:1.3}
+.yr-p.on{color:var(--soft-teal)}.yr-p.cl{color:var(--lime)}.yr-p.go{color:#fff}
+.yr-m{position:absolute;top:0;left:calc(var(--a) / var(--days) * 100%);padding-left:4px;font-size:11px;font-weight:500;color:rgba(255,255,255,.58);white-space:nowrap;line-height:20px}
 .yr-m:last-child{color:var(--lime);font-weight:700}
-.yr-g{position:absolute;top:0;bottom:0;left:calc(var(--a) / var(--days) * 100%);width:1px;background:rgba(255,255,255,.09)}
-.yr-b,.yr-hol{position:absolute;top:9px;bottom:9px;left:calc(var(--a) / var(--days) * 100%);width:calc((var(--b) - var(--a)) / var(--days) * 100%)}
-.yr-b{border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;color:var(--forest)}
+.yr-g{position:absolute;top:0;bottom:0;left:calc(var(--a) / var(--days) * 100%);width:1px;background:rgba(255,255,255,.08)}
+.yr-b,.yr-hol{position:absolute;top:14px;bottom:14px;left:calc(var(--a) / var(--days) * 100%);width:calc((var(--b) - var(--a)) / var(--days) * 100%)}
+.yr-b{border-radius:8px;display:flex;align-items:center;justify-content:flex-start;padding:0 10px;font-family:var(--head);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;color:var(--forest)}
 .yr-b.on1{background:var(--mint);color:#fff}.yr-b.on2{background:var(--soft-teal)}
-.yr-b.cl{background:var(--lime)}.yr-b.buf{background:repeating-linear-gradient(135deg,var(--lime) 0 5px,var(--fresh-lime) 5px 9px);opacity:.85}
-.yr-b.at{background:#fff;font-size:15px}
+.yr-b.cl{background:var(--lime)}.yr-b.buf{background:repeating-linear-gradient(135deg,var(--lime) 0 5px,var(--fresh-lime) 5px 9px);opacity:.85;padding:0 6px}
+.yr-b.at{background:#fff;justify-content:center;padding:0}
+.yr-b .ic{width:18px;height:18px}
+.yr-b em{font-style:normal;position:relative;z-index:2;background:inherit;border-radius:5px;padding:0 4px;margin:0 -4px}
 .yr-hol{z-index:1}
-.yr-hol,.i-hol{background:repeating-linear-gradient(45deg,rgba(255,255,255,.34) 0 2px,transparent 2px 5px);border-radius:4px}
-.yr-k,.yk{width:12px;height:12px;border-radius:50%;display:inline-block}
-/* markers sit on the bar edge (tests and exams on top, contract offer below) so they never cover a bar label */
-.yr-k{position:absolute;top:9px;left:calc(var(--a) / var(--days) * 100%);margin:-6px 0 0 -6px;z-index:2}
-.yr-k.t,.yk.t{background:var(--night);border:2px solid #fff}
-.yr-k.x,.yk.x{background:#fff;border:2px solid var(--forest);box-shadow:0 0 0 2px #fff}
-.yr-k.s,.yk.s{background:var(--lime);border:2px solid var(--forest);border-radius:3px;transform:rotate(45deg)}
-.yr-k.s{top:37px}
-.yr-b .ic{width:17px;height:17px}
-.yr-legend .yk{flex-shrink:0}
-.yr-legend .ic{width:15px;height:15px;color:var(--lime)}
-.tl-steps{position:relative;display:grid;gap:14px;margin-top:20px}
-.tl-steps::before{content:"";position:absolute;left:157px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--mint) 0 45%,var(--lime) 55%);opacity:.7}
-.tl-step{display:grid;grid-template-columns:130px 30px 1fr;gap:0 14px;align-items:start}
-.tl-date{font-family:var(--head);font-weight:800;font-size:18px;color:#fff;text-align:right;line-height:1.3;padding-top:3px}
-.tl-date small{display:block;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:.04em;margin-top:2px}
-.tl-dot{width:30px;height:30px;border-radius:50%;background:var(--night);border:2px solid var(--mint);color:var(--soft-teal);display:grid;place-items:center;position:relative;z-index:1}
-.tl-dot .ic{width:14px;height:14px}
-.tl-dot.cl{border-color:var(--lime);color:var(--lime)}
-.tl-dot.go{background:var(--lime);border-color:var(--lime);color:var(--forest)}
-.tl-body{background:rgba(0,0,0,.18);border-radius:16px;padding:14px 18px 15px}
-.tl-body h4{font-size:16.5px;font-weight:700;color:#fff;line-height:1.4}
-.tl-body p{font-size:14px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.65;font-weight:300}
-.tl-chips{display:flex;flex-wrap:wrap;gap:6px}
-.tl-chips .pl-chip{margin-top:10px}
-.tl-two{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:22px;align-items:start}
+.yr-hol,.lg.hol{background:repeating-linear-gradient(45deg,rgba(255,255,255,.42) 0 2px,transparent 2px 5px);border-radius:4px}
+/* markers: icon badges on the bar's top edge (contract offer on the bottom edge) so they never cover a label */
+.yr-k{position:absolute;top:14px;left:calc(var(--a) / var(--days) * 100%);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;z-index:2;box-shadow:0 0 0 2.5px #0E4A3C}
+.yr-k .ic{width:14px;height:14px;stroke-width:2.4}
+.yr-k.t{background:#fff;color:var(--forest)}
+.yr-k.x{background:var(--forest);color:var(--lime);border:2px solid var(--lime)}
+.yr-k.g{background:var(--lime);color:var(--forest)}
+.yr-k.s{top:42px;background:var(--lime);color:var(--forest)}
+.yr-k.st{position:static;margin:0;flex-shrink:0}
+.yr-legend2{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.2);font-size:13px;color:rgba(255,255,255,.84)}
+.yr-legend2>span{display:inline-flex;align-items:center;gap:8px}
+.yr-legend2 .yr-k{width:24px;height:24px;box-shadow:none}
+.yr-legend2 .yr-k .ic{width:13px;height:13px}
+.yr-legend2 em{font-style:normal;color:var(--soft-teal);font-weight:500}
+.lg{width:14px;height:14px;border-radius:4px;flex-shrink:0;display:inline-block}
+.lg.on{background:var(--mint)}.lg.cl{background:var(--lime)}
+
+/* D · the course test (Zwischenprüfung) explained */
+.zp-card{padding:30px}
+.zp-intro{display:flex;gap:18px;align-items:center;max-width:780px}
+.zp-intro .yr-k{position:static;margin:0;width:56px;height:56px;flex-shrink:0;box-shadow:0 0 0 7px rgba(255,255,255,.08)}
+.zp-intro .yr-k .ic{width:26px;height:26px}
+.zp-intro p{font-size:16px;color:rgba(255,255,255,.84);line-height:1.65;font-weight:300}
+.zp-intro b{color:#fff;font-weight:600}
+.zp-intro em{font-style:normal;color:var(--lime);font-weight:600}
+.zp-flow{display:grid;grid-template-columns:1fr 46px 1fr 58px 1.3fr;align-items:center;margin-top:28px}
+.zp-n{background:rgba(0,0,0,.22);border-radius:20px;padding:20px 14px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;height:100%;justify-content:center}
+.zp-n b{font-size:16.5px;font-weight:700;color:#fff;line-height:1.35;margin-top:8px}
+.zp-n small{font-size:13px;color:rgba(255,255,255,.66);line-height:1.4}
+.zp-i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;flex-shrink:0}
+.zp-i .ic{width:23px;height:23px}
+.zp-n.hot{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),0 0 40px -10px rgba(255,255,255,.25)}
+.zp-n.hot .zp-i{background:#fff;color:var(--forest)}
+.zp-a{position:relative;height:2px;background:rgba(255,255,255,.45);margin:0 10px 0 6px}
+.zp-a::after{content:"";position:absolute;right:-1px;top:50%;width:9px;height:9px;border-top:2px solid rgba(255,255,255,.7);border-right:2px solid rgba(255,255,255,.7);transform:translateY(-50%) rotate(45deg)}
+.zp-fk{align-self:stretch;position:relative}
+.zp-fk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.zp-fk path{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2;vector-effect:non-scaling-stroke}
+.zp-fk .m{display:none}
+.zp-outs{display:grid;gap:14px}
+.zp-o{display:flex;align-items:center;gap:13px;border-radius:18px;padding:14px 16px;min-height:76px}
+.zp-o b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.zp-o small{display:block;font-size:13.5px;line-height:1.4;margin-top:1px}
+.zp-o .zp-i{width:42px;height:42px}
+.zp-o .zp-i .ic{width:20px;height:20px;stroke-width:2.6}
+.zp-o.ok{background:var(--lime);color:var(--forest)}
+.zp-o.ok .zp-i{background:var(--forest);color:var(--lime)}
+.zp-o.re{border:1.5px dashed rgba(255,255,255,.5);color:#fff}
+.zp-o.re small{color:rgba(255,255,255,.72)}
+.zp-kh{font-family:var(--head);font-size:17px;font-weight:700;color:#fff;margin-top:32px;padding-top:24px;border-top:1px dashed rgba(255,255,255,.18)}
+.zp-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.zp-g{background:rgba(0,0,0,.2);border-radius:22px;padding:24px 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.ring{position:relative;width:124px;height:124px;flex-shrink:0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:11}
+.ring .tr{stroke:rgba(255,255,255,.12)}
+.ring .vl{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:100 100;filter:drop-shadow(0 0 6px rgba(201,229,78,.45))}
+.ring-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-t b{font-family:var(--head);font-weight:800;font-size:32px;color:#fff;line-height:1}
+.ring-t small{font-size:11.5px;color:rgba(255,255,255,.68);margin-top:4px}
+.zp-lv{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.72);line-height:1.4}
+.zp-lv .lvb{font-family:var(--head);font-weight:800;font-size:15px;color:var(--forest);background:#fff;border-radius:8px;padding:1px 9px}
+.zp-rw{display:flex;align-items:flex-start;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:#fff;line-height:1.45}
+.zp-rw .ic{width:16px;height:16px;color:var(--lime);flex-shrink:0;margin-top:4px;stroke-width:2.6}
+.zp-note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.6}
+.zp-note .ic{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--soft-teal)}
+.zp-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.zk{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.zk .yr-k{position:static;margin:0;width:40px;height:40px;flex-shrink:0;box-shadow:none}
+.zk .yr-k .ic{width:19px;height:19px}
+.zk b{display:block;font-size:15.5px;font-weight:700;color:#fff;line-height:1.3}
+.zk em{display:block;font-style:normal;font-size:13px;color:var(--lime);font-weight:600;margin-top:1px}
+.zk small{display:block;font-size:13px;color:rgba(255,255,255,.68);line-height:1.5;margin-top:5px}
+
+/* E · month by month road */
+.rd-card{padding:26px 28px 22px}
+.rd-ph{position:relative;--pc:var(--soft-teal);padding-bottom:8px}
+.rd-ph.cl{--pc:var(--lime)}.rd-ph.go{--pc:#fff;padding-bottom:0}
+.rd-ph::before{content:"";position:absolute;left:61px;top:30px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:3px;background:var(--pc);opacity:.4}
+.rd-ph.go::before{display:none}
+.rd-phh,.rd-st{display:grid;grid-template-columns:122px 1fr;column-gap:22px;position:relative}
+.rd-phh{align-items:center;padding:4px 0 12px}
+.rd-dot{justify-self:center;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:var(--forest);box-shadow:0 0 0 7px rgba(255,255,255,.06)}
+.rd-dot .ic{width:22px;height:22px}
+.rd-phh p{font-family:var(--head);font-size:18px;font-weight:700;color:var(--pc);line-height:1.3}
+.rd-phh small{display:block;font-family:var(--body);font-size:12.5px;font-weight:400;color:rgba(255,255,255,.62);margin-top:2px}
+.rd-st{padding:8px 0;align-items:start}
+.rd-cal{display:flex;justify-content:center;gap:6px;position:relative;z-index:1}
+.cal{display:flex;flex-direction:column;width:54px;border-radius:12px;overflow:hidden;background:#fff;color:var(--forest);text-align:center;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+.cal b{display:block;background:var(--pc);color:var(--forest);font-size:11.5px;font-weight:700;line-height:1;padding:5px 0 4px}
+.rd-ph.on .cal b{background:var(--mint);color:#fff}
+.rd-ph.go .cal b{background:var(--forest);color:var(--lime)}
+.cal i{display:grid;place-items:center;font-style:normal;font-family:var(--head);font-weight:800;font-size:23px;line-height:1;height:36px}
+.cal i .ic{width:20px;height:20px}
+.rd-body{background:rgba(0,0,0,.18);border-radius:18px;padding:15px 18px 16px}
+.rd-body h4{font-size:17px;font-weight:700;color:#fff;line-height:1.35}
+.rd-body p{font-size:14px;color:rgba(255,255,255,.76);margin-top:3px;line-height:1.6;font-weight:300}
+.rd-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.rc{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;line-height:1.3;border-radius:30px;padding:3px 12px 3px 3px;border:1px solid rgba(255,255,255,.28);color:#fff}
+.rc .yr-k{position:static;margin:0;width:22px;height:22px;box-shadow:none;flex-shrink:0}
+.rc .yr-k .ic{width:12px;height:12px}
+.rc .yr-k.x{border-width:1.5px}
+.rc b{color:var(--lime);font-weight:800}
+.rc.g{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+.rc.g .yr-k{background:var(--forest);color:var(--lime)}
+.rc.s{background:rgba(201,229,78,.14);border-color:rgba(201,229,78,.5)}
+.rc.n{padding:3px 12px;border-style:dashed}
+
+/* F · study day + class hours next to Goethe guidance */
+.tl-two{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:start}
 .wk.dy .wk-axis{margin-left:162px}
+.wk.dy .wk-axis span{white-space:nowrap}
+.wk.dy .wk-axis .ic{width:12px;height:12px;vertical-align:-2px;margin-right:3px;color:var(--lime)}
 .wk.dy .wk-row{grid-template-columns:150px 1fr}
-.wk.dy .wk-day{font-size:13px;line-height:1.35;padding-top:6px}
-.tl-gates{display:grid;gap:10px;margin-top:16px}
-.tl-gate{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;background:rgba(0,0,0,.2);border-radius:16px;padding:14px 16px}
-.tl-gate .w{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:.03em}
-.tl-gate .pc{font-family:var(--head);font-weight:800;font-size:30px;color:var(--lime);line-height:1.1}
-.tl-gate p:last-child{font-size:14px;color:#fff;line-height:1.45}
+.wk.dy .wk-day{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.35;min-height:32px}
+.wk.dy .wk-day .ic{width:15px;height:15px;flex-shrink:0;color:var(--soft-teal)}
+.hol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2)}
+.hol .k{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6);margin-right:2px}
+.hol .c{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:#fff;border-radius:20px;padding:4px 11px 4px 8px;background:rgba(255,255,255,.08)}
+.hol .lg{width:12px;height:12px}
+.hr-rows{display:grid;gap:30px;margin-top:38px}
+.hr{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.hr-l{font-family:var(--head);font-weight:800;font-size:17px;color:#fff;line-height:12px}
+.hr-t{position:relative;height:12px;border-radius:6px;background:rgba(0,0,0,.25)}
+.hr-band{position:absolute;top:0;bottom:0;left:calc(var(--a) / 320 * 100%);width:calc((var(--b) - var(--a)) / 320 * 100%);border-radius:6px;background:rgba(107,193,179,.5)}
+.hr-pin{position:absolute;top:50%;left:calc(var(--v) / 320 * 100%);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,229,78,.25)}
+.hr-pin em{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--head);font-weight:800;font-size:14px;line-height:1.35;color:var(--forest);background:var(--lime);border-radius:7px;padding:1px 7px;white-space:nowrap}
+.hr-cap{font-size:12px;color:rgba(255,255,255,.6);margin-top:8px;line-height:1.4}
+.hr-scale{display:flex;justify-content:space-between;margin:14px 0 0 50px;font-size:10.5px;color:rgba(255,255,255,.42);font-variant-numeric:tabular-nums}
+.hr-key{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2);font-size:12.5px;color:rgba(255,255,255,.8)}
+.hr-key>span{display:inline-flex;align-items:center;gap:8px}
+.hr-key .k-pin{width:12px;height:12px;border-radius:50%;background:var(--lime)}
+.hr-key .k-band{width:22px;height:10px;border-radius:5px;background:rgba(107,193,179,.5)}
+.tl-two + .st-teach{margin-top:22px}
+
 @media(max-width:860px){
-  .tl-two{grid-template-columns:1fr;gap:16px;margin-top:16px}
+  .tl-two{grid-template-columns:1fr;gap:16px}
+  .zp-g3,.zp-kinds{gap:12px}
+  .zp-flow{grid-template-columns:1fr 34px 1fr 44px 1.3fr}
 }
 @media(max-width:600px){
-  .tl-groups{grid-template-columns:1fr;gap:12px}
-  .tl-g{padding:18px 18px 16px;border-radius:20px}
+  .blk-h{margin:52px 0 16px}
+  .blk-h h3{font-size:24px}
+  .ph3{grid-template-columns:1fr;gap:0}
+  .ph{padding:20px 20px 18px;border-radius:22px}
+  .ph::after{font-size:120px;bottom:-26px}
+  .ph-arrow{height:30px}
+  .ph-arrow .ic{transform:rotate(90deg)}
+  .ph-lv{padding-top:14px}
+  .tks{grid-template-columns:1fr;gap:14px}
+  .tk{--stub:104px}
+  .tk-main{padding:16px 14px 16px 18px}
+  .tk-brand{font-size:9.5px;letter-spacing:.12em}
+  .tk-date{font-size:29px}
+  .tk-route{gap:8px;margin-top:12px;padding-top:12px}
+  .tk-route b{font-size:21px}
+  .tk-line .ic{width:26px;height:26px;margin:-13px 0 0 -13px;padding:4px}
+  .tk-time{font-size:24px}
+  .tk-stub{padding:14px 8px}
+  .tk-merge{display:none}
+  .tk-join{margin-top:14px;border-radius:20px;align-items:flex-start;padding:12px 14px 12px 12px}
+  .tk-join p{font-size:14px}
+  .yr-card{padding:20px 14px 18px}
   /* year chart turns vertical: months run down, one column per group */
-  .yr{grid-template-columns:38px repeat(3,1fr);gap:6px;align-items:start}
+  .yr{grid-template-columns:36px repeat(3,1fr);gap:6px;align-items:start}
   .yr-col{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .yr .yr-phase{display:none}
   .yr-lab{height:68px;text-align:center}
   .yr-lab b{font-size:12.5px}.yr-lab small{font-size:10px}
-  .yr-track,.yr-scale .yr-track{height:calc(var(--days) * 1.1px)}
-  .yr-scale .yr-track{background:none}
+  .yr-track,.yr-scale .yr-track{height:calc(var(--days) * 1.3px)}
   .yr-m{left:0;top:calc(var(--a) / var(--days) * 100%);padding:1px 0 0;font-size:10px;line-height:1.2}
   .yr-g{left:0;right:0;width:auto;top:calc(var(--a) / var(--days) * 100%);bottom:auto;height:1px}
-  .yr-b,.yr-hol{left:8px;right:8px;width:auto;top:calc(var(--a) / var(--days) * 100%);bottom:auto;height:calc((var(--b) - var(--a)) / var(--days) * 100%)}
-  .yr-b{font-size:12px}
-  .yr-k,.yr-k.s{left:8px;top:calc(var(--a) / var(--days) * 100%)}
-  .yr-k.s{left:calc(100% - 8px)}
-  .tl-steps::before{left:14px}
-  .tl-step{grid-template-columns:30px 1fr;grid-template-areas:"dot date" ". body";gap:6px 12px}
-  .tl-dot{grid-area:dot}.tl-date{grid-area:date;text-align:left;font-size:17px;padding-top:2px}.tl-body{grid-area:body;padding:13px 14px}
-  .tl-date small{display:inline;margin:0 0 0 8px}
+  .yr-b,.yr-hol{left:11px;right:9px;width:auto;top:calc(var(--a) / var(--days) * 100%);bottom:auto;height:calc((var(--b) - var(--a)) / var(--days) * 100%)}
+  .yr-b{font-size:12.5px;justify-content:center;align-items:flex-start;padding:7px 0 0}
+  .yr-b.buf{padding:3px 0 0}
+  .yr-b.at{align-items:center;padding:0}
+  .yr-track .yr-k{left:11px;top:calc(var(--a) / var(--days) * 100%);width:22px;height:22px;margin:-11px 0 0 -11px}
+  .yr-track .yr-k.s{left:calc(100% - 9px)}
+  .yr-track .yr-k .ic{width:12px;height:12px}
+  .yr-legend2{gap:10px 14px;font-size:12.5px}
+  .zp-card{padding:22px 16px}
+  .zp-intro{align-items:flex-start;gap:14px}
+  .zp-intro .yr-k{width:46px;height:46px}
+  .zp-intro .yr-k .ic{width:22px;height:22px}
+  .zp-intro p{font-size:15px}
+  .zp-flow{grid-template-columns:1fr;margin-top:22px}
+  .zp-n{flex-direction:row;text-align:left;gap:12px;padding:14px 16px;justify-content:flex-start}
+  .zp-n b{margin-top:0;font-size:16px}
+  .zp-n>b,.zp-n>small{display:block}
+  .zp-n{display:grid;grid-template-columns:auto 1fr;column-gap:13px}
+  .zp-n .zp-i{grid-row:span 2;width:44px;height:44px}
+  .zp-a{height:26px;width:2px;margin:0 auto}
+  .zp-a::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
+  .zp-fk{height:40px}
+  .zp-fk .d{display:none}.zp-fk .m{display:block}
+  .zp-outs{grid-template-columns:1fr 1fr;gap:10px}
+  .zp-o{flex-direction:column;align-items:flex-start;gap:9px;padding:14px;min-height:0}
+  .zp-o b{font-size:15px}.zp-o small{font-size:12.5px}
+  .zp-g3{grid-template-columns:1fr}
+  .zp-g{display:grid;grid-template-columns:96px 1fr;column-gap:16px;row-gap:6px;text-align:left;align-items:center;padding:16px}
+  .zp-g .ring{grid-row:span 2;width:96px;height:96px}
+  .ring-t b{font-size:25px}
+  .zp-lv,.zp-rw{justify-content:flex-start}
+  .zp-lv{align-self:end}.zp-rw{align-self:start;font-size:14.5px}
+  .zp-kinds{grid-template-columns:1fr}
+  .rd-card{padding:18px 14px 16px}
+  .rd-ph::before{left:28px}
+  .rd-phh,.rd-st{grid-template-columns:56px 1fr;column-gap:12px}
+  .rd-dot{width:42px;height:42px}
+  .rd-phh p{font-size:16.5px}
+  .rd-cal{flex-direction:column;align-items:center;gap:6px}
+  .cal{width:50px}
+  .cal i{font-size:21px;height:32px}
+  .rd-body{padding:13px 14px 14px}
+  .rd-body h4{font-size:16px}
+  .rc{font-size:12px}
   .wk.dy .wk-axis{margin-left:0}
   .wk.dy .wk-row{grid-template-columns:1fr;gap:4px}
-  .wk.dy .wk-day{padding-top:0}
+  .hr-scale{margin-left:50px}
 }
 
 /* ================= FOOTER ================= */
@@ -1089,6 +1309,13 @@ footer p{max-width:340px;line-height:1.7}
 <!-- ============ ICON SPRITE (lucide-style, stroked; shared by the whole page) ============ -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></symbol>
@@ -1435,73 +1662,25 @@ footer p{max-width:340px;line-height:1.7}
   </div>
 </section>
 
-<!-- ============ STUDY: THE 2027 TIMELINE (team calendar "HC Calendar 2027_Final Version") ============ -->
+<!-- ============ STUDY: THE 2027 TIMELINE v2 (team calendar "HC Calendar 2027_Final Version") ============ -->
 <section class="study panel-dark dots on-dark curve-top" id="study">
   <div class="wrap">
     <div class="sec-head">
       <span class="pill rv"><svg class="ic" style="width:14px;height:14px"><use href="#i-calendar"/></svg><span class="th">ตารางเรียน 2027</span><span class="en">The 2027 schedule</span></span>
       <h2 class="rv"><span class="th">ปี 2027 ของคุณ <span class="hl">ทีละเดือน</span></span><span class="en">Your 2027, <span class="hl">month by month</span></span></h2>
-      <p class="rv"><span class="th">เริ่มออนไลน์ในเดือนมกราคมหรือกุมภาพันธ์ โดยยังทำงานอยู่ ตั้งแต่ 1 มิถุนายน เรียนเต็มเวลาในห้องเรียนของเราที่กรุงเทพฯ สอบ B2 ในเดือนธันวาคม แล้วเดินทางไปออสเตรียต้นปี 2028 ค่าเรียน ครู และสื่อการเรียนทั้งหมด เราเตรียมให้ และคุณไม่ต้องจ่ายค่าเรียน</span><span class="en">Start online in January or February while you keep your job. From 1 June you study full-time in our Bangkok classroom. B2 exam in December, then Austria in early 2028. Tuition, teachers and all materials come from us, and you do not pay tuition.</span></p>
+      <p class="rv"><span class="th">จากคลาสภาษาเยอรมันครั้งแรก จนถึงวันบินไปออสเตรีย ทุกวันที่สำคัญอยู่ที่นี่</span><span class="en">From your first German class to the day you fly to Austria: every important date, in one place.</span></p>
     </div>
-
-    <div class="tl-groups rv-stagger">
-      <div class="tl-g"><p class="k"><span class="th">กลุ่มมกราคม</span><span class="en">January group</span></p><p class="d"><span class="th">4 ม.ค. 2027</span><span class="en">4 Jan 2027</span></p>
-        <p class="tm"><svg class="ic"><use href="#i-clock"/></svg><span class="th">ออนไลน์ จันทร์–ศุกร์ 20:00–22:30 น.</span><span class="en">Online, Mon–Fri, 20:00–22:30</span></p>
-        <p class="n"><span class="th">A1 ถึง 5 มี.ค. · A2 ออนไลน์ตั้งแต่ 8 มี.ค.</span><span class="en">A1 until 5 Mar · A2 online from 8 Mar</span></p></div>
-      <div class="tl-g"><p class="k"><span class="th">กลุ่มกุมภาพันธ์</span><span class="en">February group</span></p><p class="d"><span class="th">1 ก.พ. 2027</span><span class="en">1 Feb 2027</span></p>
-        <p class="tm"><svg class="ic"><use href="#i-clock"/></svg><span class="th">ออนไลน์ จันทร์–ศุกร์ 17:15–19:45 น.</span><span class="en">Online, Mon–Fri, 17:15–19:45</span></p>
-        <p class="n"><span class="th">A1 ถึง 2 เม.ย. · A2 ออนไลน์ตั้งแต่ 5 เม.ย.</span><span class="en">A1 until 2 Apr · A2 online from 5 Apr</span></p></div>
-    </div>
-    <div class="st-pace rv"><svg class="ic"><use href="#i-users"/></svg><p><span class="th"><b>ทั้งสองกลุ่มมาเจอกันที่การทดสอบ A2 วันที่ 27 เมษายน</b> และเรียนด้วยกันที่กรุงเทพฯ ตั้งแต่ 1 มิถุนายน</span><span class="en"><b>Both groups meet at the A2 test on 27 April</b> and study together in Bangkok from 1 June.</span></p></div>
-
-    <div class="st-card st-plan rv">
-      <h3><span class="th">ภาพรวมทั้งปี</span><span class="en">The whole year at a glance</span></h3>
-      <p class="st-sub"><span class="th">สีเขียวอมฟ้า = เรียนออนไลน์ช่วงเย็น สีเขียวมะนาว = เรียนเต็มเวลาที่กรุงเทพฯ</span><span class="en">Teal = online in the evening. Lime = full-time in Bangkok.</span></p>
-        <div class="yr" id="yearBars" style="--days:396">
-        <div class="yr-col yr-scale" aria-hidden="true"><div class="yr-lab"></div><div class="yr-track"><span class="yr-m" style="--a:0"><span class="th">ม.ค.</span><span class="en">Jan</span></span><span class="yr-m" style="--a:31"><span class="th">ก.พ.</span><span class="en">Feb</span></span><span class="yr-m" style="--a:59"><span class="th">มี.ค.</span><span class="en">Mar</span></span><span class="yr-m" style="--a:90"><span class="th">เม.ย.</span><span class="en">Apr</span></span><span class="yr-m" style="--a:120"><span class="th">พ.ค.</span><span class="en">May</span></span><span class="yr-m" style="--a:151"><span class="th">มิ.ย.</span><span class="en">Jun</span></span><span class="yr-m" style="--a:181"><span class="th">ก.ค.</span><span class="en">Jul</span></span><span class="yr-m" style="--a:212"><span class="th">ส.ค.</span><span class="en">Aug</span></span><span class="yr-m" style="--a:243"><span class="th">ก.ย.</span><span class="en">Sep</span></span><span class="yr-m" style="--a:273"><span class="th">ต.ค.</span><span class="en">Oct</span></span><span class="yr-m" style="--a:304"><span class="th">พ.ย.</span><span class="en">Nov</span></span><span class="yr-m" style="--a:334"><span class="th">ธ.ค.</span><span class="en">Dec</span></span><span class="yr-m" style="--a:365"><span class="th">2028</span><span class="en">2028</span></span></div></div>
-        <div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กลุ่มมกราคม</span><span class="en">January group</span></b><small><span class="th">ออนไลน์ 20:00–22:30</span><span class="en">Online 20:00–22:30</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b on1" style="--a:3;--b:64">A1</span><span class="yr-b on2" style="--a:66;--b:151">A2</span><i class="yr-hol" style="--a:101;--b:106"></i><i class="yr-k t" style="--a:28" title="Course test · 29 Jan"></i><i class="yr-k x" style="--a:63" title="Final exam · 5 Mar"></i><i class="yr-k t" style="--a:116" title="Course test · 27 Apr"></i><i class="yr-k s" style="--a:118" title="Contract offer · 29 Apr"></i></div></div>
-        <div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กลุ่มกุมภาพันธ์</span><span class="en">February group</span></b><small><span class="th">ออนไลน์ 17:15–19:45</span><span class="en">Online 17:15–19:45</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b on1" style="--a:31;--b:92">A1</span><span class="yr-b on2" style="--a:94;--b:151">A2</span><i class="yr-hol" style="--a:101;--b:106"></i><i class="yr-k t" style="--a:56" title="Course test · 26 Feb"></i><i class="yr-k x" style="--a:91" title="Final exam · 2 Apr"></i><i class="yr-k t" style="--a:116" title="Course test · 27 Apr"></i><i class="yr-k s" style="--a:118" title="Contract offer · 29 Apr"></i></div></div>
-        <div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กรุงเทพฯ</span><span class="en">Bangkok</span></b><small><span class="th">ทุกคน · ห้องเรียน State Tower</span><span class="en">Everyone · State Tower classroom</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b cl" style="--a:151;--b:179">A2</span><span class="yr-b cl" style="--a:179;--b:246">B1</span><span class="yr-b cl buf" style="--a:248;--b:265">B1+</span><span class="yr-b cl" style="--a:273;--b:334">B2</span><span class="yr-b at" style="--a:365;--b:396"><svg class="ic"><use href="#i-plane"/></svg></span><i class="yr-hol" style="--a:355;--b:364"></i><i class="yr-k x" style="--a:178" title="Final exam · 28 Jun"></i><i class="yr-k t" style="--a:207" title="Course test · 27 Jul"></i><i class="yr-k x" style="--a:265" title="Final exam · Sep"></i><i class="yr-k t" style="--a:300" title="Course test · 28 Oct"></i><i class="yr-k x" style="--a:354" title="Final exam · Dec"></i></div></div>
-        </div>
-      <div class="wk-legend yr-legend"><span><i class="i-self"></i><span class="th">ออนไลน์ (ช่วงเย็น)</span><span class="en">Online (evening)</span></span><span><i class="i-live"></i><span class="th">ห้องเรียนที่กรุงเทพฯ</span><span class="en">Bangkok classroom</span></span><span><i class="yk t"></i><span class="th">ทดสอบกลางคอร์ส</span><span class="en">Course test</span></span><span><i class="yk x"></i><span class="th">สอบปลายระดับ</span><span class="en">Final exam</span></span><span><i class="yk s"></i><span class="th">ข้อเสนอสัญญา</span><span class="en">Contract offer</span></span><span><i class="i-hol"></i><span class="th">วันหยุด</span><span class="en">Break</span></span><span><svg class="ic"><use href="#i-plane"/></svg><span class="th">ออสเตรีย ต้นปี 2028</span><span class="en">Austria, early 2028</span></span></div>
-    </div>
-
-    <div class="st-card st-plan rv">
-      <h3><span class="th">ทีละขั้น ตลอดปี</span><span class="en">Step by step through the year</span></h3>
-      <div class="tl-steps">
-          <div class="tl-step"><p class="tl-date"><span class="th">ม.ค. / ก.พ.</span><span class="en">Jan / Feb</span><small><span class="th">เริ่ม</span><span class="en">start</span></small></p><span class="tl-dot on"><svg class="ic"><use href="#i-play"/></svg></span><div class="tl-body"><h4><span class="th">เริ่ม A1 ออนไลน์</span><span class="en">Start A1 online</span></h4><p><span class="th">คลาสสดกับครูใน Google Classroom จันทร์–ศุกร์ วันละ 2 ชั่วโมงครึ่ง และเรียนเองวันละ 30–45 นาที คุณยังทำงานได้ตามปกติ ทดสอบกลางคอร์สในสัปดาห์ที่ 4 (29 ม.ค. หรือ 26 ก.พ.)</span><span class="en">Live classes with your teacher in Google Classroom, Monday to Friday, 2.5 hours a day, plus 30 to 45 minutes of self-study. You keep working as usual. Course test in week 4 (29 Jan or 26 Feb).</span></p><div class="tl-chips"><span class="pl-chip"><svg class="ic"><use href="#i-info"/></svg><span class="th">A1 = 145 คาบ (คาบละ 45 นาที) · สถาบันเกอเธ่แนะนำ 80–200</span><span class="en">A1 = 145 lessons of 45 min · Goethe-Institut recommends 80–200</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">5 มี.ค. / 2 เม.ย.</span><span class="en">5 Mar / 2 Apr</span><small><span class="th">สอบ A1</span><span class="en">A1 exam</span></small></p><span class="tl-dot on"><svg class="ic"><use href="#i-badge"/></svg></span><div class="tl-body"><h4><span class="th">สอบปลายระดับ A1 แล้วเรียน A2 ออนไลน์ต่อทันที</span><span class="en">A1 final exam, then straight on to A2 online</span></h4><p><span class="th">กลุ่มมกราคมสอบ 5 มีนาคม กลุ่มกุมภาพันธ์สอบ 2 เมษายน เรียน A2 ในรูปแบบออนไลน์เหมือนเดิม ช่วงสงกรานต์ (12–16 เม.ย.) หยุดเรียน</span><span class="en">The January group takes the exam on 5 March, the February group on 2 April. A2 continues in the same online format. No classes in Songkran week (12–16 April).</span></p><div class="tl-chips"><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A1</span><span class="en">A1 exam</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">27–29 เม.ย.</span><span class="en">27–29 Apr</span><small><span class="th">จุดสำคัญ</span><span class="en">key dates</span></small></p><span class="tl-dot on"><svg class="ic"><use href="#i-star"/></svg></span><div class="tl-body"><h4><span class="th">ทดสอบ A2 และข้อเสนอสัญญา</span><span class="en">A2 test and your contract offer</span></h4><p><span class="th">27 เมษายน ทดสอบ A2 ของทั้งสองกลุ่มพร้อมกัน ผลทดสอบนี้ตัดสินว่าคุณได้ที่เรียนในห้องเรียนที่กรุงเทพฯ หรือไม่ วันที่ 29 เมษายน HappyCare ยื่นข้อเสนอสัญญาให้คุณ</span><span class="en">27 April: the A2 test for both groups together. It decides your place in the Bangkok classroom. On 29 April HappyCare makes you its contract offer.</span></p><div class="tl-chips"><span class="pl-chip exam"><svg class="ic"><use href="#i-handshake"/></svg><span class="th">ข้อเสนอสัญญา 29 เม.ย.</span><span class="en">Contract offer 29 Apr</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">พ.ค.</span><span class="en">May</span><small><span class="th">ออนไลน์</span><span class="en">online</span></small></p><span class="tl-dot on"><svg class="ic"><use href="#i-file"/></svg></span><div class="tl-body"><h4><span class="th">A2 ออนไลน์ต่อ และเวลาแจ้งลาออก</span><span class="en">A2 online continues, time to give notice</span></h4><p><span class="th">เรียนออนไลน์ถึง 31 พฤษภาคม ช่วงนี้ตรงกับระยะแจ้งลาออกล่วงหน้าที่คนส่วนใหญ่ต้องใช้ (30 วัน) เพื่อเริ่มเรียนเต็มเวลาที่กรุงเทพฯ</span><span class="en">Online classes run until 31 May. This covers the notice period most people need at their job (30 days) before full-time study in Bangkok.</span></p></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">1 มิ.ย.</span><span class="en">1 Jun</span><small><span class="th">กรุงเทพฯ</span><span class="en">Bangkok</span></small></p><span class="tl-dot cl"><svg class="ic"><use href="#i-building"/></svg></span><div class="tl-body"><h4><span class="th">ห้องเรียนที่กรุงเทพฯ: A2</span><span class="en">Bangkok classroom: A2</span></h4><p><span class="th">เรียนเต็มเวลาที่อาคาร State Tower จันทร์–ศุกร์ 08:00–13:30 น. ทั้งสองกลุ่มเรียนด้วยกัน สอบปลายระดับ A2 วันที่ 28 มิถุนายน</span><span class="en">Full-time at State Tower, Monday to Friday, 08:00–13:30, both groups together. A2 final exam on 28 June.</span></p><div class="tl-chips"><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ A2 · 28 มิ.ย.</span><span class="en">A2 exam · 28 Jun</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">ก.ค. – ก.ย.</span><span class="en">Jul – Sep</span><small><span class="th">B1</span><span class="en">B1</span></small></p><span class="tl-dot cl"><svg class="ic"><use href="#i-cap"/></svg></span><div class="tl-body"><h4><span class="th">B1 ในห้องเรียน</span><span class="en">B1 in the classroom</span></h4><p><span class="th">จันทร์–ศุกร์ 14:00–19:30 น. ตั้งแต่ 29 มิถุนายน ทดสอบกลางคอร์ส 27 กรกฎาคม ต้นเดือนกันยายนมีช่วง B1+ เพื่อทบทวน แล้วสอบ B1 ที่สถาบันเกอเธ่</span><span class="en">Monday to Friday, 14:00–19:30, from 29 June. Course test on 27 July. In early September a B1+ phase gives you time to review, then you take the Goethe-Institut B1 exam.</span></p><div class="tl-chips"><span class="pl-chip"><svg class="ic"><use href="#i-info"/></svg><span class="th">B1 = 252 คาบ · เกอเธ่แนะนำ 150–300</span><span class="en">B1 = 252 lessons · Goethe recommends 150–300</span></span><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ B1 · ก.ย.</span><span class="en">B1 exam · Sep</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">ต.ค. – ธ.ค.</span><span class="en">Oct – Dec</span><small><span class="th">B2</span><span class="en">B2</span></small></p><span class="tl-dot cl"><svg class="ic"><use href="#i-cap"/></svg></span><div class="tl-body"><h4><span class="th">B2 ในห้องเรียน</span><span class="en">B2 in the classroom</span></h4><p><span class="th">ห้องเรียนที่กรุงเทพฯ จันทร์–ศุกร์ 14:00–19:30 น. ตั้งแต่ 1 ตุลาคม ทดสอบกลางคอร์ส 28 ตุลาคม สอบ B2 ที่สถาบันเกอเธ่ในเดือนธันวาคม จากนั้นหยุดปลายปี 22–30 ธ.ค.</span><span class="en">Bangkok classroom, Monday to Friday, 14:00–19:30, from 1 October. Course test on 28 October, Goethe-Institut B2 exam in December, then the year-end break (22–30 December).</span></p><div class="tl-chips"><span class="pl-chip"><svg class="ic"><use href="#i-info"/></svg><span class="th">B2 = 246 คาบ · เกอเธ่แนะนำ 180–240</span><span class="en">B2 = 246 lessons · Goethe recommends 180–240</span></span><span class="pl-chip exam"><svg class="ic"><use href="#i-badge"/></svg><span class="th">สอบ B2 · ธ.ค.</span><span class="en">B2 exam · Dec</span></span></div></div></div>
-          <div class="tl-step"><p class="tl-date"><span class="th">ต้นปี 2028</span><span class="en">Early 2028</span><small><span class="th">ออสเตรีย</span><span class="en">Austria</span></small></p><span class="tl-dot go"><svg class="ic"><use href="#i-plane"/></svg></span><div class="tl-body"><h4><span class="th">บินไปออสเตรีย</span><span class="en">Fly to Austria</span></h4><p><span class="th">วีซ่าและการเดินทาง กำหนดการ: ต้นปี 2028 คุณเริ่มงานเป็น NA ด้วยภาษาเยอรมันระดับ B2 และเข้าสู่การรับรองวุฒิเป็นพยาบาลวิชาชีพได้เร็วขึ้น</span><span class="en">Visa and travel, planned for early 2028. You start as an NA with B2 German already in place and move into recognition as a registered nurse sooner.</span></p></div></div>
-      </div>
-    </div>
-
-    <div class="tl-two">
-      <div class="st-card rv">
-        <h3><span class="th">หนึ่งวันเรียนเป็นอย่างไร</span><span class="en">What a study day looks like</span></h3>
-        <p class="st-sub"><span class="th">จันทร์–ศุกร์ ทุกช่วงของปี</span><span class="en">Monday to Friday, in every phase of the year</span></p>
-        <div class="wk dy" id="studyWeek">
-          <div class="wk-axis" aria-hidden="true"><span style="left:0">06:00</span><span style="left:33.33%">12:00</span><span style="left:66.67%">18:00</span><span style="left:100%">24:00</span></div>
-          <div class="wk-row"><div class="wk-day"><span class="th">ออนไลน์ · กลุ่ม ม.ค.</span><span class="en">Online · Jan group</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:840;--d:150"></span></div><div class="wk-cap"><span><span class="th">คลาสสด 20:00–22:30 · เรียนเอง 30–45 นาที</span><span class="en">Live class 20:00–22:30 · self-study 30–45 min</span></span><b><span class="th">2 ชม. 30 นาที</span><span class="en">2 h 30 min</span></b></div></div></div>
-          <div class="wk-row"><div class="wk-day"><span class="th">ออนไลน์ · กลุ่ม ก.พ.</span><span class="en">Online · Feb group</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:675;--d:150"></span></div><div class="wk-cap"><span><span class="th">คลาสสด 17:15–19:45 · เรียนเอง 30–45 นาที</span><span class="en">Live class 17:15–19:45 · self-study 30–45 min</span></span><b><span class="th">2 ชม. 30 นาที</span><span class="en">2 h 30 min</span></b></div></div></div>
-          <div class="wk-row"><div class="wk-day"><span class="th">กรุงเทพฯ · A2 (มิ.ย.)</span><span class="en">Bangkok · A2 (Jun)</span></div><div><div class="wk-track"><span class="wk-b live" style="--s:120;--d:90"></span><span class="wk-b live" style="--s:225;--d:90"></span><span class="wk-b live" style="--s:360;--d:90"></span></div><div class="wk-cap"><span><span class="th">08:00–09:30 · 09:45–11:15 · 12:00–13:30</span><span class="en">08:00–09:30 · 09:45–11:15 · 12:00–13:30</span></span><b><span class="th">4 ชม. 30 นาที</span><span class="en">4 h 30 min</span></b></div></div></div>
-          <div class="wk-row"><div class="wk-day"><span class="th">กรุงเทพฯ · B1 และ B2</span><span class="en">Bangkok · B1 and B2</span></div><div><div class="wk-track"><span class="wk-b live" style="--s:480;--d:90"></span><span class="wk-b live" style="--s:585;--d:90"></span><span class="wk-b live" style="--s:720;--d:90"></span></div><div class="wk-cap"><span><span class="th">14:00–15:30 · 15:45–17:15 · 18:00–19:30</span><span class="en">14:00–15:30 · 15:45–17:15 · 18:00–19:30</span></span><b><span class="th">4 ชม. 30 นาที</span><span class="en">4 h 30 min</span></b></div></div></div>
-        </div>
-        <div class="wk-legend"><span><i class="i-self"></i><span class="th">คลาสออนไลน์</span><span class="en">Online class</span></span><span><i class="i-live"></i><span class="th">ห้องเรียนที่กรุงเทพฯ</span><span class="en">Bangkok classroom</span></span></div>
-        <p class="st-note"><span class="th">วันหยุดนักขัตฤกษ์ของไทยไม่มีเรียน วันหยุดของ HappyCare: สัปดาห์สงกรานต์ 12–16 เม.ย. และ 22–30 ธ.ค.</span><span class="en">No classes on Thai public holidays. HappyCare breaks: Songkran week 12–16 April and 22–30 December.</span></p>
-      </div>
-      <div class="st-card rv">
-        <h3><span class="th">3 จุดวัดผลระหว่างทาง</span><span class="en">Three checkpoints on the way</span></h3>
-        <p class="st-sub"><span class="th">แต่ละคอร์สมีการทดสอบกลางคอร์ส คะแนนขั้นต่ำที่ต้องได้:</span><span class="en">Each course has a test along the way. The score you need:</span></p>
-        <div class="tl-gates"><div class="tl-gate"><p class="w"><span class="th">ทดสอบ A1 · สัปดาห์ที่ 4</span><span class="en">A1 test · week 4</span></p><p class="pc">75%</p><p><span class="th">ลงทะเบียนเป็นผู้สมัครของ HappyCare</span><span class="en">Registered as a HappyCare candidate</span></p></div><div class="tl-gate"><p class="w"><span class="th">ทดสอบ A2 · 27 เม.ย.</span><span class="en">A2 test · 27 Apr</span></p><p class="pc">70%</p><p><span class="th">ได้ที่เรียนในห้องเรียนที่กรุงเทพฯ</span><span class="en">A place in the Bangkok classroom</span></p></div><div class="tl-gate"><p class="w"><span class="th">ทดสอบ B1 · 27 ก.ค.</span><span class="en">B1 test · 27 Jul</span></p><p class="pc">70%</p><p><span class="th">ลงทะเบียนสอบ B1 ที่สถาบันเกอเธ่</span><span class="en">Registered for the Goethe-Institut B1 exam</span></p></div></div>
-        <p class="st-note"><span class="th">ไม่ถึงคะแนนขั้นต่ำ? คุณยังไม่ได้ไปขั้นถัดไป แต่เรียนคอร์สนั้นซ้ำกับ HappyCare ได้</span><span class="en">Missed the score? You do not move on yet, but you can repeat the course with HappyCare.</span></p>
-      </div>
-    </div>
-
+    <div class="ph3 rv-stagger"><div class="ph on" data-n="1"><div class="ph-top"><span class="ph-ic"><svg class="ic"><use href="#i-laptop"/></svg></span><span class="ph-k"><span class="th">ช่วงที่ 1</span><span class="en">Phase 1</span></span></div><h3><span class="th">ออนไลน์</span><span class="en">Online</span></h3><p class="ph-when"><span class="th">ม.ค.–พ.ค. 2027</span><span class="en">Jan–May 2027</span></p><ul class="ph-facts"><li><svg class="ic"><use href="#i-moon"/></svg><span class="th">เรียนช่วงเย็น จ.–ศ.</span><span class="en">Evening classes, Mon–Fri</span></li><li><svg class="ic"><use href="#i-briefcase"/></svg><span class="th">ทำงานต่อได้</span><span class="en">Keep your job</span></li></ul><div class="ph-lv"><span>A1</span><span>A2</span></div></div><span class="ph-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-r"/></svg></span><div class="ph cl" data-n="2"><div class="ph-top"><span class="ph-ic"><svg class="ic"><use href="#i-building"/></svg></span><span class="ph-k"><span class="th">ช่วงที่ 2</span><span class="en">Phase 2</span></span></div><h3><span class="th">ห้องเรียนที่กรุงเทพฯ</span><span class="en">Bangkok classroom</span></h3><p class="ph-when"><span class="th">มิ.ย.–ธ.ค. 2027</span><span class="en">Jun–Dec 2027</span></p><ul class="ph-facts"><li><svg class="ic"><use href="#i-sun"/></svg><span class="th">เรียนเต็มเวลา จ.–ศ.</span><span class="en">Full-time, Mon–Fri</span></li><li><svg class="ic"><use href="#i-wallet"/></svg><span class="th">มีทุนสนับสนุน</span><span class="en">Support allowance</span></li></ul><div class="ph-lv"><span>A2</span><span>B1</span><span>B2</span></div></div><span class="ph-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow-r"/></svg></span><div class="ph go" data-n="3"><div class="ph-top"><span class="ph-ic"><svg class="ic"><use href="#i-plane"/></svg></span><span class="ph-k"><span class="th">ช่วงที่ 3</span><span class="en">Phase 3</span></span></div><h3><span class="th">ออสเตรีย</span><span class="en">Austria</span></h3><p class="ph-when"><span class="th">ต้นปี 2028</span><span class="en">Early 2028</span></p><ul class="ph-facts"><li><svg class="ic"><use href="#i-steth"/></svg><span class="th">เริ่มงานเป็น NA</span><span class="en">Start as an NA</span></li><li><svg class="ic"><use href="#i-trend"/></svg><span class="th">แล้วรับรองวุฒิเป็น RN</span><span class="en">Then recognition as an RN</span></li></ul><div class="ph-lv"><span>B2</span></div></div></div>
+    <div class="blk-h rv"><span class="k"><span class="th">รอบเริ่มเรียน</span><span class="en">Start dates</span></span><h3><span class="th">เลือกรอบ <span class="hl">ของคุณ</span></span><span class="en">Pick <span class="hl">your start</span></span></h3><p><span class="th">2 รอบให้เลือก ทั้งสองรอบไปถึงเส้นชัยเดียวกัน</span><span class="en">Two start dates, one finish line.</span></p></div>
+    <div class="tks rv-stagger"><div class="tk-w"><article class="tk"><div class="tk-main"><div class="tk-row"><span class="tk-brand">HAPPYCARE · DEUTSCH 2027</span><span class="tk-tag"><span class="th">กลุ่มมกราคม</span><span class="en">January group</span></span></div><p class="tk-lab"><span class="th">วันเริ่มเรียน</span><span class="en">First class</span></p><p class="tk-date"><span class="th">4 ม.ค. 2027</span><span class="en">4 Jan 2027</span></p><p class="tk-sub"><span class="th">A1 ถึง 5 มี.ค. · A2 ตั้งแต่ 8 มี.ค.</span><span class="en">A1 until 5 Mar · A2 from 8 Mar</span></p><div class="tk-route"><div><b>A1</b><small><span class="th">ม.ค. 2027</span><span class="en">Jan 2027</span></small></div><span class="tk-line"><svg class="ic"><use href="#i-plane"/></svg></span><div class="r"><b>B2</b><small><span class="th">ธ.ค. 2027</span><span class="en">Dec 2027</span></small></div></div></div><div class="tk-stub"><p class="tk-lab"><span class="th">เวลาเรียน</span><span class="en">Class time</span></p><p class="tk-time">20:00<small><span class="th">ถึง</span><span class="en">to</span></small>22:30</p><p class="tk-days"><span class="th">จ.–ศ. · ออนไลน์</span><span class="en">Mon–Fri · online</span></p></div></article></div><div class="tk-w"><article class="tk"><div class="tk-main"><div class="tk-row"><span class="tk-brand">HAPPYCARE · DEUTSCH 2027</span><span class="tk-tag"><span class="th">กลุ่มกุมภาพันธ์</span><span class="en">February group</span></span></div><p class="tk-lab"><span class="th">วันเริ่มเรียน</span><span class="en">First class</span></p><p class="tk-date"><span class="th">1 ก.พ. 2027</span><span class="en">1 Feb 2027</span></p><p class="tk-sub"><span class="th">A1 ถึง 2 เม.ย. · A2 ตั้งแต่ 5 เม.ย.</span><span class="en">A1 until 2 Apr · A2 from 5 Apr</span></p><div class="tk-route"><div><b>A1</b><small><span class="th">ก.พ. 2027</span><span class="en">Feb 2027</span></small></div><span class="tk-line"><svg class="ic"><use href="#i-plane"/></svg></span><div class="r"><b>B2</b><small><span class="th">ธ.ค. 2027</span><span class="en">Dec 2027</span></small></div></div></div><div class="tk-stub"><p class="tk-lab"><span class="th">เวลาเรียน</span><span class="en">Class time</span></p><p class="tk-time">17:15<small><span class="th">ถึง</span><span class="en">to</span></small>19:45</p><p class="tk-days"><span class="th">จ.–ศ. · ออนไลน์</span><span class="en">Mon–Fri · online</span></p></div></article></div></div><div class="tk-merge" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M25 0C25 26 50 14 50 40"/><path d="M75 0C75 26 50 14 50 40"/></svg></div><div class="tk-join rv"><span class="ic-c"><svg class="ic"><use href="#i-users"/></svg></span><p><span class="th"><b>ทั้งสองกลุ่มรวมเป็นกลุ่มเดียว</b> ที่การทดสอบ A2 วันที่ 27 เม.ย. แล้วเรียนด้วยกันที่กรุงเทพฯ ตั้งแต่ 1 มิ.ย.</span><span class="en"><b>Both groups become one</b> at the A2 test on 27 April, then study together in Bangkok from 1 June.</span></p></div>
+    <div class="blk-h rv"><span class="k"><span class="th">ภาพรวม</span><span class="en">Overview</span></span><h3><span class="th">ทั้งปี <span class="hl">ในภาพเดียว</span></span><span class="en">The whole year <span class="hl">in one picture</span></span></h3></div>
+    <div class="st-card yr-card rv"><div class="yr" id="yearBars" style="--days:396"><div class="yr-col yr-phase" aria-hidden="true"><div class="yr-lab"></div><div class="yr-track"><span class="yr-p on" style="--a:0;--b:150"><span class="th">ช่วงที่ 1 · ออนไลน์</span><span class="en">Phase 1 · online</span></span><span class="yr-p cl" style="--a:151;--b:364"><span class="th">ช่วงที่ 2 · ห้องเรียนที่กรุงเทพฯ</span><span class="en">Phase 2 · Bangkok classroom</span></span><span class="yr-p go" style="--a:365;--b:396"><span class="th">ออสเตรีย</span><span class="en">Austria</span></span></div></div><div class="yr-col yr-scale" aria-hidden="true"><div class="yr-lab"></div><div class="yr-track"><span class="yr-m" style="--a:0"><span class="th">ม.ค.</span><span class="en">Jan</span></span><span class="yr-m" style="--a:31"><span class="th">ก.พ.</span><span class="en">Feb</span></span><span class="yr-m" style="--a:59"><span class="th">มี.ค.</span><span class="en">Mar</span></span><span class="yr-m" style="--a:90"><span class="th">เม.ย.</span><span class="en">Apr</span></span><span class="yr-m" style="--a:120"><span class="th">พ.ค.</span><span class="en">May</span></span><span class="yr-m" style="--a:151"><span class="th">มิ.ย.</span><span class="en">Jun</span></span><span class="yr-m" style="--a:181"><span class="th">ก.ค.</span><span class="en">Jul</span></span><span class="yr-m" style="--a:212"><span class="th">ส.ค.</span><span class="en">Aug</span></span><span class="yr-m" style="--a:243"><span class="th">ก.ย.</span><span class="en">Sep</span></span><span class="yr-m" style="--a:273"><span class="th">ต.ค.</span><span class="en">Oct</span></span><span class="yr-m" style="--a:304"><span class="th">พ.ย.</span><span class="en">Nov</span></span><span class="yr-m" style="--a:334"><span class="th">ธ.ค.</span><span class="en">Dec</span></span><span class="yr-m" style="--a:365"><span class="th">2028</span><span class="en">2028</span></span></div></div><div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กลุ่มมกราคม</span><span class="en">January group</span></b><small><span class="th">ออนไลน์ 20:00–22:30</span><span class="en">Online 20:00–22:30</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b on1" style="--a:3;--b:64"><em>A1</em></span><span class="yr-b on2" style="--a:66;--b:151"><em>A2</em></span><i class="yr-hol" style="--a:101;--b:106"></i><span class="yr-k t" style="--a:28" title="ทดสอบกลางคอร์ส · 29 ม.ค."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k x" style="--a:63" title="สอบปลายระดับ · 5 มี.ค."><svg class="ic"><use href="#i-badge"/></svg></span><span class="yr-k t" style="--a:116" title="ทดสอบกลางคอร์ส · 27 เม.ย."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k s" style="--a:118" title="ข้อเสนอสัญญา · 29 เม.ย."><svg class="ic"><use href="#i-handshake"/></svg></span></div></div><div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กลุ่มกุมภาพันธ์</span><span class="en">February group</span></b><small><span class="th">ออนไลน์ 17:15–19:45</span><span class="en">Online 17:15–19:45</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b on1" style="--a:31;--b:92"><em>A1</em></span><span class="yr-b on2" style="--a:94;--b:151"><em>A2</em></span><i class="yr-hol" style="--a:101;--b:106"></i><span class="yr-k t" style="--a:56" title="ทดสอบกลางคอร์ส · 26 ก.พ."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k x" style="--a:91" title="สอบปลายระดับ · 2 เม.ย."><svg class="ic"><use href="#i-badge"/></svg></span><span class="yr-k t" style="--a:116" title="ทดสอบกลางคอร์ส · 27 เม.ย."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k s" style="--a:118" title="ข้อเสนอสัญญา · 29 เม.ย."><svg class="ic"><use href="#i-handshake"/></svg></span></div></div><div class="yr-col yr-lane"><div class="yr-lab"><b><span class="th">กรุงเทพฯ</span><span class="en">Bangkok</span></b><small><span class="th">ทุกคน · ห้องเรียน State Tower</span><span class="en">Everyone · State Tower classroom</span></small></div><div class="yr-track"><i class="yr-g" style="--a:31"></i><i class="yr-g" style="--a:59"></i><i class="yr-g" style="--a:90"></i><i class="yr-g" style="--a:120"></i><i class="yr-g" style="--a:151"></i><i class="yr-g" style="--a:181"></i><i class="yr-g" style="--a:212"></i><i class="yr-g" style="--a:243"></i><i class="yr-g" style="--a:273"></i><i class="yr-g" style="--a:304"></i><i class="yr-g" style="--a:334"></i><i class="yr-g" style="--a:365"></i><span class="yr-b cl" style="--a:151;--b:179"><em>A2</em></span><span class="yr-b cl" style="--a:179;--b:246"><em>B1</em></span><span class="yr-b cl buf" style="--a:248;--b:265"><em>B1+</em></span><span class="yr-b cl" style="--a:273;--b:334"><em>B2</em></span><span class="yr-b at" style="--a:365;--b:396"><em><svg class="ic"><use href="#i-plane"/></svg></em></span><i class="yr-hol" style="--a:355;--b:364"></i><span class="yr-k x" style="--a:178" title="สอบปลายระดับ · 28 มิ.ย."><svg class="ic"><use href="#i-badge"/></svg></span><span class="yr-k t" style="--a:207" title="ทดสอบกลางคอร์ส · 27 ก.ค."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k g" style="--a:265" title="สอบ Goethe · ก.ย."><svg class="ic"><use href="#i-stamp"/></svg></span><span class="yr-k t" style="--a:300" title="ทดสอบกลางคอร์ส · 28 ต.ค."><svg class="ic"><use href="#i-flag"/></svg></span><span class="yr-k g" style="--a:354" title="สอบ Goethe · ธ.ค."><svg class="ic"><use href="#i-stamp"/></svg></span></div></div></div><div class="yr-legend2"><span><i class="lg on"></i><span class="th">ออนไลน์</span><span class="en">Online</span></span><span><i class="lg cl"></i><span class="th">ห้องเรียนที่กรุงเทพฯ</span><span class="en">Bangkok classroom</span></span><span><span class="yr-k t st"><svg class="ic"><use href="#i-flag"/></svg></span><span class="th">ทดสอบกลางคอร์ส</span><span class="en">Course test</span> <em>Zwischenprüfung</em></span><span><span class="yr-k x st"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">สอบปลายระดับ A1 · A2</span><span class="en">Final exam A1 · A2</span></span><span><span class="yr-k g st"><svg class="ic"><use href="#i-stamp"/></svg></span><span class="th">สอบ Goethe B1 · B2</span><span class="en">Goethe exam B1 · B2</span></span><span><span class="yr-k s st"><svg class="ic"><use href="#i-handshake"/></svg></span><span class="th">ข้อเสนอสัญญา</span><span class="en">Contract offer</span></span><span><i class="lg hol"></i><span class="th">วันหยุด</span><span class="en">Break</span></span></div></div>
+    <div class="blk-h rv"><span class="k"><span class="th">Zwischenprüfung</span><span class="en">Zwischenprüfung</span></span><h3><span class="th">การทดสอบกลางคอร์ส <span class="hl">คืออะไร?</span></span><span class="en">What is the <span class="hl">course test</span>?</span></h3></div>
+    <div class="st-card zp-card rv"><div class="zp-intro"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><p><span class="th">ระหว่างเรียนแต่ละคอร์ส ครูจะ<b>ทดสอบว่าคุณพร้อมไปขั้นต่อไปหรือยัง</b> ภาษาเยอรมันเรียกการทดสอบนี้ว่า <em>Zwischenprüfung</em></span><span class="en">Partway through each course, your teacher <b>checks whether you are ready for the next step</b>. In German this test is called the <em>Zwischenprüfung</em>.</span></p></div><div class="zp-flow"><div class="zp-n"><span class="zp-i"><svg class="ic"><use href="#i-book"/></svg></span><b><span class="th">เรียนคอร์ส</span><span class="en">You study</span></b><small><span class="th">A1, A2, B1 หรือ B2</span><span class="en">A1, A2, B1 or B2</span></small></div><span class="zp-a" aria-hidden="true"></span><div class="zp-n hot"><span class="zp-i"><svg class="ic"><use href="#i-flag"/></svg></span><b><span class="th">ทดสอบกลางคอร์ส</span><span class="en">Course test</span></b><small><span class="th">ได้คะแนนเท่าไหร่?</span><span class="en">What do you score?</span></small></div><span class="zp-fk" aria-hidden="true"><svg class="d" viewBox="0 0 56 100" preserveAspectRatio="none"><path d="M0 50C30 50 26 25 56 25"/><path d="M0 50C30 50 26 75 56 75"/></svg><svg class="m" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0C50 22 25 18 25 40"/><path d="M50 0C50 22 75 18 75 40"/></svg></span><div class="zp-outs"><div class="zp-o ok"><span class="zp-i"><svg class="ic"><use href="#i-check"/></svg></span><div><b><span class="th">ถึงเกณฑ์</span><span class="en">Score reached</span></b><small><span class="th">ไปขั้นต่อไป</span><span class="en">On to the next step</span></small></div></div><div class="zp-o re"><span class="zp-i"><svg class="ic"><use href="#i-repeat"/></svg></span><div><b><span class="th">ยังไม่ถึง</span><span class="en">Not yet</span></b><small><span class="th">เรียนคอร์สนั้นซ้ำกับ HappyCare</span><span class="en">Repeat the course with HappyCare</span></small></div></div></div></div><p class="zp-kh"><span class="th">คะแนนขั้นต่ำ และสิ่งที่คุณได้เมื่อผ่าน</span><span class="en">The score you need, and what it opens</span></p><div class="zp-g3 rv-stagger"><div class="zp-g"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50" pathLength="100"/><circle class="vl" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:25"/></svg><div class="ring-t"><b>75%</b><small><span class="th">ขั้นต่ำ</span><span class="en">minimum</span></small></div></div><p class="zp-lv"><span class="lvb">A1</span><span class="th">สัปดาห์ที่ 4 · 29 ม.ค. หรือ 26 ก.พ.</span><span class="en">Week 4 · 29 Jan or 26 Feb</span></p><p class="zp-rw"><svg class="ic"><use href="#i-arrow-r"/></svg><span class="th">ลงทะเบียนเป็นผู้สมัครของ HappyCare</span><span class="en">Registered as a HappyCare candidate</span></p></div><div class="zp-g"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50" pathLength="100"/><circle class="vl" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:30"/></svg><div class="ring-t"><b>70%</b><small><span class="th">ขั้นต่ำ</span><span class="en">minimum</span></small></div></div><p class="zp-lv"><span class="lvb">A2</span><span class="th">27 เม.ย. · ทั้งสองกลุ่ม</span><span class="en">27 Apr · both groups</span></p><p class="zp-rw"><svg class="ic"><use href="#i-arrow-r"/></svg><span class="th">ได้ที่เรียนในห้องเรียนที่กรุงเทพฯ</span><span class="en">A place in the Bangkok classroom</span></p></div><div class="zp-g"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50" pathLength="100"/><circle class="vl" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:30"/></svg><div class="ring-t"><b>70%</b><small><span class="th">ขั้นต่ำ</span><span class="en">minimum</span></small></div></div><p class="zp-lv"><span class="lvb">B1</span><span class="th">27 ก.ค.</span><span class="en">27 Jul</span></p><p class="zp-rw"><svg class="ic"><use href="#i-arrow-r"/></svg><span class="th">ได้ลงทะเบียนสอบ Goethe B1</span><span class="en">Registered for the Goethe B1 exam</span></p></div></div><p class="zp-note"><svg class="ic"><use href="#i-info"/></svg><span class="th">B2 ก็มีทดสอบกลางคอร์สเช่นกัน (28 ต.ค.) เพื่อเตรียมความพร้อมก่อนสอบ Goethe B2</span><span class="en">B2 has a course test too (28 Oct), to get you ready for the Goethe B2 exam.</span></p><p class="zp-kh"><span class="th">การทดสอบ 3 แบบ ที่คุณจะเจอตลอดปี</span><span class="en">The three kinds of test you will meet this year</span></p><div class="zp-kinds"><div class="zk"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><div><b><span class="th">ทดสอบกลางคอร์ส</span><span class="en">Course test</span></b><em>Zwischenprüfung</em><small><span class="th">ระหว่างเรียน · ดูว่าพร้อมไปต่อหรือยัง · จัดโดย HappyCare</span><span class="en">During the course · checks you are ready · held by HappyCare</span></small></div></div><div class="zk"><span class="yr-k x"><svg class="ic"><use href="#i-badge"/></svg></span><div><b><span class="th">สอบปลายระดับ</span><span class="en">Final level exam</span></b><em>A1 · A2</em><small><span class="th">เมื่อจบระดับ · สอบกับเรา และสอบใหม่ได้</span><span class="en">At the end of the level · with us, and you can retake it</span></small></div></div><div class="zk"><span class="yr-k g"><svg class="ic"><use href="#i-stamp"/></svg></span><div><b><span class="th">สอบ Goethe</span><span class="en">Goethe exam</span></b><em>B1 · B2</em><small><span class="th">ใบรับรองภาษาอย่างเป็นทางการ จากสถาบันเกอเธ่</span><span class="en">The official language certificate from the Goethe-Institut</span></small></div></div></div></div>
+    <div class="blk-h rv"><span class="k"><span class="th">ทีละขั้น</span><span class="en">Step by step</span></span><h3><span class="th">เดือน<span class="hl">ต่อเดือน</span></span><span class="en">Month <span class="hl">by month</span></span></h3></div>
+    <div class="st-card rd-card rv"><div class="rd"><div class="rd-ph on"><div class="rd-phh"><span class="rd-dot"><svg class="ic"><use href="#i-laptop"/></svg></span><p><span class="th">ช่วงที่ 1 · ออนไลน์</span><span class="en">Phase 1 · online</span><small><span class="th">ช่วงเย็น คุณยังทำงานได้</span><span class="en">In the evening, you keep working</span></small></p></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>ม.ค.</b><i>4</i></span><span class="cal"><b>ก.พ.</b><i>1</i></span></div><div class="rd-body"><h4><span class="th">เริ่ม A1</span><span class="en">Start A1</span></h4><p><span class="th">คลาสสดกับครู จ.–ศ. วันละ 2 ชม. ครึ่ง และเรียนเองวันละ 30–45 นาที</span><span class="en">Live class Mon–Fri, 2.5 hours a day, plus 30–45 minutes of self-study</span></p><div class="rd-chips"><span class="rc t"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><span class="th">ทดสอบกลางคอร์ส · 29 ม.ค. / 26 ก.พ. · ต้องได้ <b>75%</b></span><span class="en">Course test · 29 Jan / 26 Feb · need <b>75%</b></span></span></div></div></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>มี.ค.</b><i>5</i></span><span class="cal"><b>เม.ย.</b><i>2</i></span></div><div class="rd-body"><h4><span class="th">สอบ A1 แล้วเริ่ม A2</span><span class="en">A1 exam, then A2</span></h4><p><span class="th">เรียน A2 ออนไลน์ต่อทันที หยุดสัปดาห์สงกรานต์ 12–16 เม.ย.</span><span class="en">A2 continues online right away. No classes in Songkran week, 12–16 April</span></p><div class="rd-chips"><span class="rc x"><span class="yr-k x"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">สอบปลายระดับ A1</span><span class="en">A1 final exam</span></span></div></div></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>เม.ย.</b><i>27</i></span><span class="cal"><b>เม.ย.</b><i>29</i></span></div><div class="rd-body"><h4><span class="th">ทดสอบ A2 และข้อเสนอสัญญา</span><span class="en">A2 test and your contract offer</span></h4><p><span class="th">ทั้งสองกลุ่มทดสอบพร้อมกัน ผลนี้ตัดสินที่เรียนของคุณที่กรุงเทพฯ</span><span class="en">Both groups take it together. It decides your place in the Bangkok classroom</span></p><div class="rd-chips"><span class="rc t"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><span class="th">ทดสอบ A2 · ต้องได้ <b>70%</b></span><span class="en">A2 test · need <b>70%</b></span></span><span class="rc s"><span class="yr-k s"><svg class="ic"><use href="#i-handshake"/></svg></span><span class="th">ข้อเสนอสัญญา 29 เม.ย.</span><span class="en">Contract offer 29 Apr</span></span></div></div></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>พ.ค.</b><i>31</i></span></div><div class="rd-body"><h4><span class="th">เวลาแจ้งลาออก</span><span class="en">Time to give notice</span></h4><p><span class="th">A2 ออนไลน์ต่อถึง 31 พ.ค. ครอบคลุมระยะแจ้งลาออกล่วงหน้า 30 วันที่คนส่วนใหญ่ต้องใช้</span><span class="en">A2 stays online until 31 May, which covers the 30-day notice most people need</span></p></div></div></div><div class="rd-ph cl"><div class="rd-phh"><span class="rd-dot"><svg class="ic"><use href="#i-building"/></svg></span><p><span class="th">ช่วงที่ 2 · ห้องเรียนที่กรุงเทพฯ</span><span class="en">Phase 2 · Bangkok classroom</span><small><span class="th">เต็มเวลา ที่อาคาร State Tower</span><span class="en">Full-time, at State Tower</span></small></p></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>มิ.ย.</b><i>1</i></span></div><div class="rd-body"><h4><span class="th">A2 ในห้องเรียน</span><span class="en">A2 in the classroom</span></h4><p><span class="th">จ.–ศ. 08:00–13:30 น. ทั้งสองกลุ่มเรียนด้วยกัน</span><span class="en">Mon–Fri, 08:00–13:30, both groups together</span></p><div class="rd-chips"><span class="rc x"><span class="yr-k x"><svg class="ic"><use href="#i-badge"/></svg></span><span class="th">สอบปลายระดับ A2 · 28 มิ.ย.</span><span class="en">A2 final exam · 28 Jun</span></span></div></div></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>มิ.ย.</b><i>29</i></span></div><div class="rd-body"><h4><span class="th">B1</span><span class="en">B1</span></h4><p><span class="th">จ.–ศ. 14:00–19:30 น. ต้นเดือนกันยายนมีช่วง B1+ เพื่อทบทวนก่อนสอบ</span><span class="en">Mon–Fri, 14:00–19:30. In early September, B1+ gives you time to review before the exam</span></p><div class="rd-chips"><span class="rc t"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><span class="th">ทดสอบ 27 ก.ค. · ต้องได้ <b>70%</b></span><span class="en">Test 27 Jul · need <b>70%</b></span></span><span class="rc n"><span class="th">B1+ ทบทวน 6–22 ก.ย.</span><span class="en">B1+ review 6–22 Sep</span></span><span class="rc g"><span class="yr-k g"><svg class="ic"><use href="#i-stamp"/></svg></span><span class="th">สอบ Goethe B1 · ก.ย.</span><span class="en">Goethe B1 exam · Sep</span></span></div></div></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>ต.ค.</b><i>1</i></span></div><div class="rd-body"><h4><span class="th">B2</span><span class="en">B2</span></h4><p><span class="th">จ.–ศ. 14:00–19:30 น. จากนั้นหยุดปลายปี 22–30 ธ.ค.</span><span class="en">Mon–Fri, 14:00–19:30, then the year-end break, 22–30 December</span></p><div class="rd-chips"><span class="rc t"><span class="yr-k t"><svg class="ic"><use href="#i-flag"/></svg></span><span class="th">ทดสอบ 28 ต.ค.</span><span class="en">Test 28 Oct</span></span><span class="rc g"><span class="yr-k g"><svg class="ic"><use href="#i-stamp"/></svg></span><span class="th">สอบ Goethe B2 · ธ.ค.</span><span class="en">Goethe B2 exam · Dec</span></span></div></div></div></div><div class="rd-ph go"><div class="rd-phh"><span class="rd-dot"><svg class="ic"><use href="#i-plane"/></svg></span><p><span class="th">ช่วงที่ 3 · ออสเตรีย</span><span class="en">Phase 3 · Austria</span><small><span class="th">ต้นปี 2028</span><span class="en">Early 2028</span></small></p></div><div class="rd-st"><div class="rd-cal"><span class="cal"><b>2028</b><i><svg class="ic"><use href="#i-plane"/></svg></i></span></div><div class="rd-body"><h4><span class="th">บินไปออสเตรีย</span><span class="en">Fly to Austria</span></h4><p><span class="th">วีซ่าและการเดินทาง แล้วเริ่มงานเป็น NA พร้อมภาษาเยอรมันระดับ B2</span><span class="en">Visa and travel, then you start as an NA with B2 German in place</span></p></div></div></div></div></div>
+    <div class="blk-h rv"><span class="k"><span class="th">ในแต่ละวัน</span><span class="en">Day to day</span></span><h3><span class="th">เวลาเรียน <span class="hl">และจำนวนคาบ</span></span><span class="en">Class times <span class="hl">and hours</span></span></h3></div>
+    <div class="tl-two"><div class="st-card rv"><h3><span class="th">หนึ่งวันเรียน</span><span class="en">A study day</span></h3><p class="st-sub"><span class="th">จ.–ศ. · และเรียนเองวันละ 30–45 นาทีในช่วงออนไลน์</span><span class="en">Mon–Fri · plus 30–45 minutes of self-study a day in the online phase</span></p><div class="wk dy" id="studyWeek"><div class="wk-axis" aria-hidden="true"><span style="left:0">06:00</span><span style="left:33.33%"><svg class="ic"><use href="#i-sun"/></svg>12:00</span><span style="left:66.67%">18:00</span><span style="left:100%"><svg class="ic"><use href="#i-moon"/></svg>24:00</span></div><div class="wk-row"><div class="wk-day"><svg class="ic"><use href="#i-laptop"/></svg><span class="th">ออนไลน์ · กลุ่ม ม.ค.</span><span class="en">Online · Jan group</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:840;--d:150"></span></div><div class="wk-cap"><span><span class="th">คลาสสด 20:00–22:30</span><span class="en">Live class 20:00–22:30</span></span><b><span class="th">2 ชม. 30 นาที</span><span class="en">2 h 30 min</span></b></div></div></div><div class="wk-row"><div class="wk-day"><svg class="ic"><use href="#i-laptop"/></svg><span class="th">ออนไลน์ · กลุ่ม ก.พ.</span><span class="en">Online · Feb group</span></div><div><div class="wk-track"><span class="wk-b self" style="--s:675;--d:150"></span></div><div class="wk-cap"><span><span class="th">คลาสสด 17:15–19:45</span><span class="en">Live class 17:15–19:45</span></span><b><span class="th">2 ชม. 30 นาที</span><span class="en">2 h 30 min</span></b></div></div></div><div class="wk-row"><div class="wk-day"><svg class="ic"><use href="#i-building"/></svg><span class="th">กรุงเทพฯ · A2 (มิ.ย.)</span><span class="en">Bangkok · A2 (Jun)</span></div><div><div class="wk-track"><span class="wk-b live" style="--s:120;--d:90"></span><span class="wk-b live" style="--s:225;--d:90"></span><span class="wk-b live" style="--s:360;--d:90"></span></div><div class="wk-cap"><span><span class="th">08:00–09:30 · 09:45–11:15 · 12:00–13:30</span><span class="en">08:00–09:30 · 09:45–11:15 · 12:00–13:30</span></span><b><span class="th">4 ชม. 30 นาที</span><span class="en">4 h 30 min</span></b></div></div></div><div class="wk-row"><div class="wk-day"><svg class="ic"><use href="#i-building"/></svg><span class="th">กรุงเทพฯ · B1 และ B2</span><span class="en">Bangkok · B1 and B2</span></div><div><div class="wk-track"><span class="wk-b live" style="--s:480;--d:90"></span><span class="wk-b live" style="--s:585;--d:90"></span><span class="wk-b live" style="--s:720;--d:90"></span></div><div class="wk-cap"><span><span class="th">14:00–15:30 · 15:45–17:15 · 18:00–19:30</span><span class="en">14:00–15:30 · 15:45–17:15 · 18:00–19:30</span></span><b><span class="th">4 ชม. 30 นาที</span><span class="en">4 h 30 min</span></b></div></div></div></div><div class="hol"><span class="k"><span class="th">วันหยุด</span><span class="en">Breaks</span></span><span class="c"><i class="lg hol"></i><span class="th">สงกรานต์ 12–16 เม.ย.</span><span class="en">Songkran 12–16 Apr</span></span><span class="c"><i class="lg hol"></i><span class="th">ปลายปี 22–30 ธ.ค.</span><span class="en">Year end 22–30 Dec</span></span><span class="c"><i class="lg hol"></i><span class="th">วันหยุดนักขัตฤกษ์ไทย</span><span class="en">Thai public holidays</span></span></div></div><div class="st-card hrs rv"><h3><span class="th">ชั่วโมงเรียน เทียบกับสถาบันเกอเธ่</span><span class="en">Class hours next to Goethe guidance</span></h3><p class="st-sub"><span class="th">จำนวนคาบเรียน (คาบละ 45 นาที) ในแต่ละระดับ</span><span class="en">Lessons of 45 minutes, per level</span></p><div class="hr-rows"><div class="hr"><b class="hr-l">A1</b><div><div class="hr-t"><span class="hr-band" style="--a:80;--b:200"></span><span class="hr-pin" style="--v:145"><em>145</em></span></div><p class="hr-cap"><span class="th">เกอเธ่แนะนำ 80–200 คาบ</span><span class="en">Goethe recommends 80–200</span></p></div></div><div class="hr"><b class="hr-l">B1</b><div><div class="hr-t"><span class="hr-band" style="--a:150;--b:300"></span><span class="hr-pin" style="--v:252"><em>252</em></span></div><p class="hr-cap"><span class="th">เกอเธ่แนะนำ 150–300 คาบ</span><span class="en">Goethe recommends 150–300</span></p></div></div><div class="hr"><b class="hr-l">B2</b><div><div class="hr-t"><span class="hr-band" style="--a:180;--b:240"></span><span class="hr-pin" style="--v:246"><em>246</em></span></div><p class="hr-cap"><span class="th">เกอเธ่แนะนำ 180–240 คาบ</span><span class="en">Goethe recommends 180–240</span></p></div></div></div><div class="hr-scale" aria-hidden="true"><span>0</span><span>80</span><span>160</span><span>240</span><span>320</span></div><div class="hr-key"><span><i class="k-pin"></i><span class="th">คาบเรียนของเรา</span><span class="en">Our lessons</span></span><span><i class="k-band"></i><span class="th">ช่วงที่สถาบันเกอเธ่แนะนำ</span><span class="en">Goethe-Institut range</span></span></div></div></div>
     <div class="st-teach">
       <div class="st-card tch rv">
         <div class="tch-photo"><picture><source type="image/webp" srcset="assets/classroom-2.webp"><img loading="lazy" decoding="async" src="assets/classroom-2.jpg" alt="ห้องเรียนภาษาเยอรมันของ HappyCare ที่กรุงเทพฯ"></picture></div>
@@ -1539,6 +1718,7 @@ footer p{max-width:340px;line-height:1.7}
     <div class="st-cta rv"><a href="#apply-section" class="btn btn-lime"><span class="th">ส่งใบสมัคร</span><span class="en">Apply</span><svg class="ic"><use href="#i-arrow-r"/></svg></a></div>
   </div>
 </section>
+
 
 
 <!-- ============ WHO WE ARE + TEAM ============ -->
@@ -2232,7 +2412,16 @@ src="https://www.facebook.com/tr?id=2076486669922930&amp;ev=PageView&amp;noscrip
   /* 2027 year chart: the phases grow in along the year (down the page on phones) */
   var yb = document.getElementById('yearBars');
   if(yb && motion){ var vert = matchMedia('(max-width:600px)').matches;
-    g.from(yb.querySelectorAll('.yr-b'), {scaleX:vert?1:0, scaleY:vert?0:1, transformOrigin:vert?'50% 0':'0 50%', duration:.7, ease:'power3.out', stagger:.06, scrollTrigger:{trigger:yb, start:'top 80%', once:true}}); }
+    g.from(yb.querySelectorAll('.yr-b'), {scaleX:vert?1:0, scaleY:vert?0:1, transformOrigin:vert?'50% 0':'0 50%', duration:.7, ease:'power3.out', stagger:.06, clearProps:'transform', scrollTrigger:{trigger:yb, start:'top 80%', once:true}});
+    g.from(yb.querySelectorAll('.yr-k'), {scale:0, duration:.45, ease:'back.out(2.2)', stagger:.04, delay:.5, scrollTrigger:{trigger:yb, start:'top 80%', once:true}}); }
+  /* Course-test gauges fill up to the pass mark; hour bands grow, pins pop in */
+  if(motion){
+    var g3 = document.querySelector('#study .zp-g3');
+    if(g3) g.from(g3.querySelectorAll('.ring .vl'), {strokeDashoffset:100, duration:1.4, ease:'power2.out', stagger:.15, delay:.2, scrollTrigger:{trigger:g3, start:'top 82%', once:true}});
+    var hrs = document.querySelector('#study .hr-rows');
+    if(hrs){ g.from(hrs.querySelectorAll('.hr-band'), {scaleX:0, transformOrigin:'0 50%', duration:.9, ease:'power3.out', stagger:.12, scrollTrigger:{trigger:hrs, start:'top 85%', once:true}});
+      g.from(hrs.querySelectorAll('.hr-pin'), {scale:0, duration:.5, ease:'back.out(2.4)', stagger:.12, delay:.5, scrollTrigger:{trigger:hrs, start:'top 85%', once:true}}); }
+  }
 
   /* Language levels light up A1 -> A2 -> B1 */
   var levels = document.getElementById('levels');
